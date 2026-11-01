@@ -247,8 +247,8 @@
     transform: translateZ(0);
   }
 
-  .animate-infinite-loop:hover,
-  .animate-gallery-loop:hover {
+  .animate-infinite-loop:active,
+  .animate-gallery-loop:active {
     animation-play-state: paused;
   }
 
