@@ -6,20 +6,27 @@ export function BackToTop() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight =
+            document.documentElement.scrollHeight - document.documentElement.clientHeight;
 
-      // Calculate scroll progress percentage (0 to 100)
-      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      setScrollProgress(progress);
+          // Calculate scroll progress percentage (0 to 100)
+          const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          setScrollProgress(progress);
 
-      // Show button after scrolling down 320px
-      if (scrollTop > 320) {
-        setVisible(true);
-      } else {
-        setVisible(false);
+          // Show button after scrolling down 320px
+          if (scrollTop > 320) {
+            setVisible(true);
+          } else {
+            setVisible(false);
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 

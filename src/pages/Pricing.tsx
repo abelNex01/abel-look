@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { useSearch } from "wouter";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
+import { ContactSection } from "@/components/ContactSection";
 import { packages, included, houseAdditions } from "@/data/site";
 import { useBooking } from "@/context/BookingContext";
 
@@ -170,31 +171,10 @@ export function Pricing() {
           </div>
         </section>
 
-        {/* House Additions */}
-        <section className="mt-16">
-          <div className="mb-8">
-            <p className="eyebrow text-ink/50">Customizations</p>
-            <h3 className="mt-2 font-serif text-2xl font-light text-ink sm:text-3xl" style={{ fontFamily: "Aquilaf, serif" }}>
-              House additions &amp; enhancements
-            </h3>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {houseAdditions.map((addition) => (
-              <div
-                key={addition.name}
-                className="flex items-center justify-between border border-ink/10 bg-white p-5 transition-colors hover:border-ink/30"
-              >
-                <span className="text-xs uppercase tracking-micro text-ink/80">
-                  {addition.name}
-                </span>
-                <span className="text-xs font-semibold text-ink">
-                  {addition.price}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+
       </section>
+
+      <ContactSection />
     </div>
   );
 }

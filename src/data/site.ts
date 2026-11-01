@@ -1,11 +1,11 @@
 import type { ImageKey } from "@/lib/images";
+import { SERVICE_IMAGES } from "@/lib/images";
 
 export const INSTAGRAM = "https://www.instagram.com/abel_look/";
 export const INSTAGRAM_DM = "https://ig.me/m/abel_look";
 export const INSTAGRAM_HANDLE = "@abel_look";
 
 export const navLinks = [
-  { label: "Services", href: "/services" },
   { label: "Shop", href: "/shop" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
@@ -59,6 +59,30 @@ export const seasonLooks: {
       note: "Texture, movement, ease.",
       focal: "50% 18%",
     },
+    {
+      index: "06",
+      title: "Sculpted Glow",
+      category: "Bridal",
+      image: "slide6",
+      note: "Soft radiance, immaculate contour.",
+      focal: "50% 20%",
+    },
+    {
+      index: "07",
+      title: "Habesha Couture",
+      category: "Habesha",
+      image: "slide7",
+      note: "Ceremonial beauty, timeless adornment.",
+      focal: "50% 22%",
+    },
+    {
+      index: "08",
+      title: "Evening Luster",
+      category: "Editorial",
+      image: "slide8",
+      note: "Velvet depths, luminous finish.",
+      focal: "50% 18%",
+    },
   ];
 
 export type ServiceItem = {
@@ -83,8 +107,7 @@ export const atelierServices: ServiceItem[] = [
     name: "Bridal Makeup",
     category: "Main Makeup",
     subcategory: "Bridal & Heritage",
-    image:
-      "https://images.openai.com/static-rsc-4/P2pDLdL58EzDcx9oJVZKptYs3qgn7yI5OUWZUTTqDbRG8OlZnFZeh0rpyZlD8TfpppZtyyEYTY8xfjdDg6G_X8CxW4ZneUB3jPoISrxi3MPXSQyV0wkSCod7d5b4yrQGGQRB3sbLWuNidnRRuyB4yNQHkobgAQohX_aUBJ2MPuM?purpose=inline",
+    image: SERVICE_IMAGES.bridal,
     description:
       "Timeless, luminous bridal beauty tailored for your wedding morning. Composed for emotion, high-definition photography, and effortless longevity.",
     services: [
@@ -105,8 +128,7 @@ export const atelierServices: ServiceItem[] = [
     name: "Traditional Habesha Makeup",
     category: "Main Makeup",
     subcategory: "Cultural & Ceremonial",
-    image:
-      "https://images.openai.com/static-rsc-4/PnwZQ1PCBxpa2JZzhnm66GClupcYfotLrOl1vDiBP0t8PZd-t60P3piYwd-8LJX76Q0Yjuh6V_CPY3-AmIatXmZ57sKMpaI03IGOCsUsSVlu5-5RbX0gUAJyPuubHQXiOGzemYbQ0eOxhllsyiAKKihBJHejbxvTvkZc4SvDKZA?purpose=inline",
+    image: SERVICE_IMAGES.traditional,
     description:
       "Honouring rich Ethiopian & Eritrean heritage with reverence. Masterful makeup harmonized with traditional Kemis, jewellery, and celebration aesthetics.",
     services: [
@@ -126,8 +148,7 @@ export const atelierServices: ServiceItem[] = [
     name: "Special Occasion Makeup",
     category: "Main Makeup",
     subcategory: "Events & Evening",
-    image:
-      "https://images.openai.com/static-rsc-4/gUSyukczFW2WihuOLYO_Npu0zbmZIEVSshfGfJse48jYZD7SG4LyG7ul2O3aqbOK_26QZbo4D9Ft_VdQ64U0i5PRQShhrbV5lifVhyMH-Vy_LfFMUeJDX90z1RvwwFrhGxtek6sx_lzL3r3zdeXQiaUW39EHEI_cSxnrixHm_HE?purpose=inline",
+    image: SERVICE_IMAGES.special,
     description:
       "Elevated, radiant artistry crafted for milestones, galas, and celebrations. Sculpted to highlight your natural bone structure and personal flair.",
     services: [
@@ -144,11 +165,10 @@ export const atelierServices: ServiceItem[] = [
   {
     id: "editorial-photoshoot",
     number: "04",
-    name: "Photoshoot & Editorial Makeup",
+    name: "Photoshoot and Editorial Makeup",
     category: "Main Makeup",
     subcategory: "Creative & On Set",
-    image:
-      "https://images.openai.com/static-rsc-4/nDCNl1NsemZphKgqeSj0A4hOZbhvt4viccb9fQw_aN7Ka8fhkOyDFBFsly7AFEz_b-LujnEW17pBBmwBU-2LNWl2ZOa1EttlfZRUapKwH17ymNfduEwQruK8aaSKR5T_EQ-K2j9XXP456Kzc7PwDU8UvB2uFgrLEpvYSnj1-hmE?purpose=inline",
+    image: SERVICE_IMAGES.photoshoot,
     description:
       "Camera-ready precision for campaigns, fashion editorials, and commercial productions. Flawless under studio strobes, continuous lighting, and natural sun.",
     services: [
@@ -169,9 +189,8 @@ export const atelierServices: ServiceItem[] = [
     number: "05",
     name: "Hair Styling",
     category: "Additional Beauty",
-    subcategory: "Bridal & Cultural Hair",
-    image:
-      "https://images.openai.com/static-rsc-4/sGd7G6FhEk4CRulX9BQsm_ENKHqQs-OtD8wx6oiRx_ZCXi_H149pEIeqou_VeO3M04dwxdWmrKyNfM3DRWipoy63DCEbaRLa50OiOSa5lqwNiV4k76MLHv8VExZkzx3z34lG4Hoi8kXo9RS-QpZQLdX7IY94f6Re7aGkRF-Y7TU?purpose=inline",
+    subcategory: "Bridal and Cultural Hair",
+    image: SERVICE_IMAGES.hair,
     description:
       "From sculptural Habesha braids and traditional crowns to Hollywood waves and sleek modern updos, finished with long-lasting hold and shine.",
     services: [
@@ -188,11 +207,10 @@ export const atelierServices: ServiceItem[] = [
   {
     id: "brow-lash",
     number: "06",
-    name: "Brow & Lash Services",
+    name: "Brow and Lash Services",
     category: "Additional Beauty",
     subcategory: "Lash & Brow Bar",
-    image:
-      "https://images.openai.com/static-rsc-4/V_vb6gwfpKU0rB_K5QgXiP6vU-nvlAgolEq2jWAQsGoRxul49q-g8AP7K4kf7iOaSNX5H0xECF3ecf0JPbXriHGP9_guUPFHr125tGqdQxnvjk_cNiD4s7xrTHQluEz65CNX-KcO-kMwPC0M4BDGsOFG-Qez5ulo1phF3BV5nyI?purpose=inline",
+    image: SERVICE_IMAGES.lash,
     description:
       "Enhance your gaze with precision architectural brow shaping and luxurious lash enhancements designed to elevate everyday beauty and event looks.",
     services: [
@@ -212,8 +230,7 @@ export const atelierServices: ServiceItem[] = [
     name: "Henna Art",
     category: "Additional Beauty",
     subcategory: "Ceremonial Art",
-    image:
-      "https://images.openai.com/static-rsc-4/LzuHPgIgla0BB1GyUO6j1e6NRj-YLgMFVmcb2PuhmOA-zxfD5C5LMnfPVo37PQBX98y49pQud8HnLV10cmfqUgUOiGtoaZMuaGJ5nvYQD5oZ_RZM6qIppKDLJY0xM2pmuNsEbThoXPDxnI1hLvHkKIMr6iUwIWlhOR_ZoJ3Lm1Q?purpose=inline",
+    image: SERVICE_IMAGES.hena,
     description:
       "Intricate, organic henna body art crafted for weddings, bridal blessings, and joyful cultural ceremonies using premium, dark-staining natural henna.",
     services: [
@@ -229,11 +246,10 @@ export const atelierServices: ServiceItem[] = [
   {
     id: "makeup-training",
     number: "08",
-    name: "Makeup Training & Consultation",
+    name: "Makeup Training and Consultation",
     category: "Additional Beauty",
     subcategory: "Education & Masterclasses",
-    image:
-      "https://images.openai.com/static-rsc-4/iQ9E49nTF4btbsLfLQPs2MpaTxvwMYRBUa5x8U2EYObXsx-aAj_Gg8PzlIjho1cy1_-aEkJT5l8I3kShCQhFLO48-nT8jvJuKdWNNZE5Z8P-x2Qom2GC2CXnm0X7vSixOrZ-nVdywQNmtCHa6B0dgKzXA_CtMnUHFPfap8x1wGc?purpose=inline",
+    image: SERVICE_IMAGES.training,
     description:
       "One-on-one private lessons and hands-on professional courses covering contouring, skin prep, shade matching, and technique mastery.",
     services: [
@@ -491,12 +507,6 @@ export const searchItems = [
     category: "Package",
     href: "/pricing?service=trial",
     keywords: "trial preview consultation test",
-  },
-  {
-    label: "Atelier services",
-    category: "Services",
-    href: "/services",
-    keywords: "services hair makeup bridal habesha editorial booking",
   },
   {
     label: "Frequently asked questions",

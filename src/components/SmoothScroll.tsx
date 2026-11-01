@@ -19,18 +19,25 @@ export function scrollToTopInstant() {
 
 export function SmoothScroll() {
   useEffect(() => {
-    // Check if user prefers reduced motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Check if user prefers reduced motion or is on touch screen
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
+    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: isTouch ? 0.8 : 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.2,
+      syncTouch: false,
     });
 
     globalLenisInstance = lenis;

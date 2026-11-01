@@ -36,7 +36,7 @@ export function Shop() {
             className="font-serif text-[42px] sm:text-[54px] lg:text-[62px] font-normal tracking-tight text-[#111110]"
             style={{ fontFamily: "Aquilaf, serif" }}
           >
-            Catalog
+            Shop
           </h1>
         </div>
 
@@ -51,11 +51,10 @@ export function Shop() {
                     key={cat.label}
                     type="button"
                     onClick={() => setSelectedCategory(cat.label)}
-                    className={`relative whitespace-nowrap text-[11px] font-medium tracking-[0.08em] uppercase transition-colors pb-3 flex items-start gap-1 ${
-                      isActive
-                        ? "text-[#111110] border-b-2 border-[#111110]"
-                        : "text-[#88857F] hover:text-[#111110]"
-                    }`}
+                    className={`relative whitespace-nowrap text-[11px] font-medium tracking-[0.08em] uppercase transition-colors pb-3 flex items-start gap-1 ${isActive
+                      ? "text-[#111110] border-b-2 border-[#111110]"
+                      : "text-[#88857F] hover:text-[#111110]"
+                      }`}
                   >
                     <span>{cat.label}</span>
                     <span className="text-[8px] opacity-60 font-mono -mt-0.5">
@@ -135,25 +134,7 @@ export function Shop() {
           ))}
         </div>
 
-        {/* Minimal Pagination footer matching IKKARI design */}
-        <div className="mt-24 pt-12 border-t border-[#E5E2DA] flex justify-center">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[#77746E]">
-            {[1, 2, 3, 4, 5, 6, 7].map((num) => (
-              <button
-                key={num}
-                type="button"
-                onClick={() => setCurrentPage(num)}
-                className={`px-1.5 py-0.5 transition-colors ${
-                  currentPage === num
-                    ? "text-[#111110] underline underline-offset-4 font-semibold"
-                    : "hover:text-[#111110]"
-                }`}
-              >
-                {num}
-              </button>
-            ))}
-          </div>
-        </div>
+
       </div>
     </div>
   );

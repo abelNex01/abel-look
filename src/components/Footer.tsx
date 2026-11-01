@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 import { Signup } from "@/components/Signup";
 import { useBooking } from "@/context/BookingContext";
-import cardbg from "@/assets/footerbg.jpg";
+import cardbg from "@/assets/footerbg.webp";
 
 const socialLinks = [
   {
@@ -22,24 +22,6 @@ const socialLinks = [
     icon: (
       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12.75 2h3.5a5.75 5.75 0 0 0 5.75 5.75v3a8.75 8.75 0 0 1-6-2.25v8.5a6.75 6.75 0 1 1-6.75-6.75v3a3.75 3.75 0 1 0 3.75 3.75V2z" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://youtube.com/@abel_look",
-    label: "YouTube",
-    icon: (
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C17.4 2.5 12 2.5 12 2.5h0s-5.4 0-8.2.4c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S0 8.1 0 9.9v1.8c0 1.8.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8 .4 8 .4s5.4 0 8.2-.4c.5-.1 1.5-.1 2.4-1 .7.7.9-2.3.9-2.3s.2-1.9.2-3.7V9.9c0-1.8-.2-3.7-.2-3.7zM9.5 15.1V8.8l6.3 3.2-6.3 3.1z" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://facebook.com/abel_look",
-    label: "Facebook",
-    icon: (
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H8v-2.9h2.4V9.8c0-2.4 1.4-3.7 3.5-3.7 1 0 2 .2 2 .2v2.3h-1.1c-1.1 0-1.5.7-1.5 1.5v1.8H17l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z" />
       </svg>
     ),
   },
@@ -94,23 +76,22 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="px-8 py-3.5 border text-[0.65rem] uppercase tracking-[0.2em] transition-all duration-300 hover:bg-white hover:text-black"
-                style={{
-                  borderColor: "rgba(255,255,255,0.6)",
-                  color: "#fff",
-                }}
+                className="px-8 py-3.5 border border-white/60 text-[0.65rem] uppercase tracking-[0.2em] transition-all duration-300 text-white bg-transparent hover:!bg-white hover:!text-black"
               >
                 Make a Reservation
               </button>
 
               <button
                 type="button"
-                onClick={() => openBooking()}
-                className="px-8 py-3.5 border text-[0.65rem] uppercase tracking-[0.2em] transition-all duration-300 hover:bg-white hover:text-black"
-                style={{
-                  borderColor: "rgba(255,255,255,0.25)",
-                  color: "rgba(255,255,255,0.7)",
+                onClick={() => {
+                  const contactEl = document.getElementById("contact");
+                  if (contactEl) {
+                    contactEl.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.location.href = "/#contact";
+                  }
                 }}
+                className="px-8 py-3.5 border border-white/30 text-[0.65rem] uppercase tracking-[0.2em] transition-all duration-300 text-white/80 bg-transparent hover:!bg-white hover:!text-black"
               >
                 Contact Us
               </button>
@@ -130,10 +111,9 @@ export function Footer() {
             <div className="md:col-span-6 lg:col-span-5 flex flex-col max-w-sm">
               <Link href="/">
                 <span
-                  className="font-serif text-2xl tracking-[0.25em] text-white block mb-2 select-none"
-                  style={{ fontFamily: "Aquilaf, serif" }}
+                  className="text-2xl  text-white block mb-2 select-none font-light"
                 >
-                  ABEL LOOK
+                  Abel look
                 </span>
               </Link>
               <p
@@ -170,7 +150,6 @@ export function Footer() {
                 <div className="flex flex-col space-y-3.5">
                   {[
                     { to: "/#about", label: "About" },
-                    { to: "/services", label: "Services" },
                     { to: "/shop", label: "Shop" },
                     { to: "/pricing", label: "Pricing" },
                     { to: "/faq", label: "FAQ" },
@@ -255,9 +234,9 @@ export function Footer() {
               whileInView={{ opacity: 0.4 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.5, ease: "linear" }}
-              className="text-white/40 font-normal tracking-[0.5em] md:tracking-[1.5em] uppercase text-[10px] sm:text-[12px] md:text-[14px] lg:text-[16px] mt-2 md:translate-x-[0.75em]"
+              className="text-white/60 font-normal tracking-[0.5em] md:tracking-[1.5em] uppercase text-[10px] sm:text-[12px] md:text-[14px] lg:text-[16px] mt-2 md:translate-x-[0.75em]"
             >
-              Calgary · Canada
+              Makeup Artist & Beauty Specialist
             </motion.span>
           </div>
         </section>
@@ -267,7 +246,7 @@ export function Footer() {
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <p
               className="uppercase text-[0.65rem] tracking-[0.15em] text-center sm:text-left"
-              style={{ color: "#555" }}
+              style={{ color: "#bbb" }}
             >
               © {new Date().getFullYear()} Abel Look. All Rights Reserved.
             </p>
@@ -281,7 +260,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   className="transition-colors duration-300 hover:text-white"
-                  style={{ color: "#666" }}
+                  style={{ color: "#bbb" }}
                 >
                   {icon}
                 </a>
@@ -292,15 +271,15 @@ export function Footer() {
               <Link
                 href="/privacy"
                 className="transition-colors duration-300 hover:text-white"
-                style={{ color: "#555" }}
+                style={{ color: "#bbb" }}
               >
                 Privacy
               </Link>
-              <span style={{ color: "#444" }}>·</span>
+              <span style={{ color: "#bbb" }}>·</span>
               <Link
                 href="/terms"
                 className="transition-colors duration-300 hover:text-white"
-                style={{ color: "#555" }}
+                style={{ color: "#bbb" }}
               >
                 Terms
               </Link>

@@ -12,9 +12,9 @@ const suggestions = [
     image: "slide1" as const,
   },
   {
-    label: "Atelier services",
-    note: "Hair & makeup offerings",
-    href: "/services",
+    label: "Atelier boutique",
+    note: "Curated bridal care & beauty",
+    href: "/shop",
     image: "slide3" as const,
   },
   {

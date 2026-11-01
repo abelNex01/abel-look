@@ -1,18 +1,50 @@
-import { useEffect, useState, type MouseEvent } from "react";
-import { ArrowUpRight, Menu, Search, X, ShoppingBag } from "lucide-react";
+import { useEffect, useState, useRef, type MouseEvent } from "react";
+import { ArrowUpRight, Menu, Search, X, ShoppingBag, Instagram } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { INSTAGRAM, INSTAGRAM_DM, INSTAGRAM_HANDLE, navLinks } from "@/data/site";
 import { useBooking } from "@/context/BookingContext";
 import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 import { SearchDialog } from "./SearchDialog";
+import logoSvg from "@/assets/logo.svg";
 
 export function Navbar() {
   const [location, navigate] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const { openBooking } = useBooking();
   const { totalItems, openCart } = useCart();
+
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY || document.documentElement.scrollTop;
+
+          // Always show navbar near top of the page
+          if (currentScrollY < 60) {
+            setVisible(true);
+          } else if (currentScrollY > lastScrollY.current + 8) {
+            // Scrolling down -> hide navbar
+            setVisible(false);
+          } else if (currentScrollY < lastScrollY.current - 8) {
+            // Scrolling up -> show navbar
+            setVisible(true);
+          }
+
+          lastScrollY.current = Math.max(0, currentScrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -65,18 +97,23 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
+      <header
+        className={cn(
+          "sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl transition-transform duration-300 ease-out will-change-transform",
+          !visible && "-translate-y-full"
+        )}
+      >
         <div className="container-luxe relative flex h-[72px] items-center justify-between lg:h-[88px]">
           {/* Desktop navigation */}
           <nav className="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="Primary navigation">
             <Link
-              href="/services"
+              href="/shop"
               className={cn(
                 "link-underline text-xs uppercase tracking-micro text-ink/75 transition-colors hover:text-ink",
-                location === "/services" && "font-semibold text-ink",
+                location === "/shop" && "font-semibold text-ink",
               )}
             >
-              Services
+              Shop
             </Link>
             <Link
               href="/pricing"
@@ -110,19 +147,18 @@ export function Navbar() {
             <span className="hidden text-[9px] uppercase tracking-micro text-ink/60 sm:inline">Menu</span>
           </button>
 
-          {/* Centered wordmark */}
+          {/* Centered wordmark / logo */}
           <Link
             href="/"
             onClick={goHome}
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
+            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center py-1"
             aria-label="Abel Look home"
           >
-            <span className="font-serif text-[18px] leading-none tracking-[0.24em] text-ink sm:text-[24px] sm:tracking-[0.28em] lg:text-[28px]">
-              ABEL LOOK
-            </span>
-            <span className="mt-1.5 text-[9px] uppercase tracking-widest text-ink/50 sm:text-[10px]">
-              Calgary, Canada
-            </span>
+            <img
+              src={logoSvg}
+              alt="Abel Look"
+              className="h-12 w-auto object-contain lg:h-16"
+            />
           </Link>
 
           {/* Utility navigation */}
@@ -137,21 +173,26 @@ export function Navbar() {
               <span className="hidden text-xs uppercase tracking-micro xl:inline">Search</span>
             </button>
 
-            <Link
-              href="/shop"
-              className={cn(
-                "hidden text-xs uppercase tracking-micro text-ink/75 transition-colors hover:text-ink sm:inline-flex",
-                location === "/shop" && "font-semibold text-ink"
-              )}
-            >
-              Shop
-            </Link>
+            <span className="hidden text-[10px] uppercase tracking-widest text-ink/50 xl:inline">
+              Calgary · Canada
+            </span>
 
-            {/* Shopping Bag Button before Booking */}
+            {/* Instagram link (desktop/tablet only) */}
+            <a
+              href={INSTAGRAM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex p-2 text-ink/75 transition-colors hover:text-ink items-center"
+              aria-label="Instagram profile"
+            >
+              <Instagram className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
+            </a>
+
+            {/* Shopping Bag Button before Booking (desktop/tablet only) */}
             <button
               type="button"
               onClick={openCart}
-              className="relative p-2 text-ink/80 transition-colors hover:text-ink"
+              className="hidden lg:inline-flex relative p-2 text-ink/80 transition-colors hover:text-ink items-center"
               aria-label="View shopping bag"
             >
               <ShoppingBag className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
@@ -194,20 +235,47 @@ export function Navbar() {
               <X className="h-5 w-5" strokeWidth={1.25} />
               <span className="text-[9px] uppercase tracking-micro text-ink/60">Close</span>
             </button>
-            <span className="absolute left-1/2 -translate-x-1/2 font-serif text-[19px] tracking-[0.28em]">
-              ABEL LOOK
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                setSearchOpen(true);
-              }}
-              className="p-2 text-ink"
-              aria-label="Search the studio"
+            <Link
+              href="/"
+              onClick={goHome}
+              className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
+              aria-label="Abel Look home"
             >
-              <Search className="h-5 w-5" strokeWidth={1.25} />
-            </button>
+              <img
+                src={logoSvg}
+                alt="Abel Look"
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openCart();
+                }}
+                className="relative p-2 text-ink"
+                aria-label="View shopping bag"
+              >
+                <ShoppingBag className="h-5 w-5" strokeWidth={1.25} />
+                {totalItems > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[9px] font-mono font-medium text-paper">
+                    {totalItems}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="p-2 text-ink"
+                aria-label="Search the studio"
+              >
+                <Search className="h-5 w-5" strokeWidth={1.25} />
+              </button>
+            </div>
           </div>
 
           <div className="container-luxe flex flex-1 flex-col justify-between overflow-y-auto py-10">
@@ -258,9 +326,10 @@ export function Navbar() {
                   href={INSTAGRAM}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs uppercase tracking-micro text-ink underline decoration-ink/25 underline-offset-4"
+                  className="flex items-center gap-1.5 text-xs uppercase tracking-micro text-ink underline decoration-ink/25 underline-offset-4"
                 >
-                  {INSTAGRAM_HANDLE}
+                  <Instagram className="h-3.5 w-3.5" />
+                  <span>{INSTAGRAM_HANDLE}</span>
                 </a>
               </div>
 

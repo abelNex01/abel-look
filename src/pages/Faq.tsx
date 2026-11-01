@@ -1,17 +1,12 @@
-import { useMemo, useState } from "react";
-import { ArrowUpRight, Instagram, Plus } from "lucide-react";
-import { Link } from "wouter";
-import { EditorialImage } from "@/components/EditorialImage";
-import { PageIntro } from "@/components/PageIntro";
-import { Reveal } from "@/components/Reveal";
+import { useState, useMemo } from "react";
+import { ChevronDown, ChevronUp, ArrowUpRight } from "lucide-react";
 import { faqCategories, faqs, INSTAGRAM_DM, type FaqCategory } from "@/data/site";
-import { useBooking } from "@/context/BookingContext";
-import { cn } from "@/lib/utils";
+import { ContactSection } from "@/components/ContactSection";
+import faqHeroImg from "@/assets/faqhero.webp";
 
 type Filter = "All" | FaqCategory;
 
 export function Faq() {
-  const { openBooking } = useBooking();
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -26,150 +21,118 @@ export function Faq() {
   };
 
   return (
-    <div className="animate-page-in">
-      <PageIntro
-        eyebrow="Client care"
-        title={
-          <>
-            Questions
-            <br />
-            <em className="italic">answered</em>
-          </>
-        }
-        description={
-          <>
-            The details that make a wedding morning feel easy — booking windows, travel, heritage styling and the
-            finishing touches. If your question isn’t here, the studio is one message away.
-          </>
-        }
-        aside={
-          <a
-            href={INSTAGRAM_DM}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-[8px] uppercase tracking-micro text-ink/60 transition-colors hover:border-ink hover:text-ink"
-          >
-            <Instagram className="h-3 w-3" strokeWidth={1.5} /> Ask us directly
-          </a>
-        }
-      />
+    <div className="animate-page-in min-h-screen bg-[#F5F4F0] text-[#111110]">
+      {/* Top Hero Section matching reference UI */}
+      <section className="relative overflow-hidden border-b border-[#E5E2DA] bg-[#F3F2EE] pt-6 sm:pt-10 pb-0">
+        <div className="w-full">
+          {/* Large Hero Title "FAQ's" centered, clear and readable */}
+          <div className="relative w-full flex flex-col items-center justify-center text-center px-4">
+            <h1
+              className="font-serif text-[clamp(4.5rem,14vw,12rem)] font-light leading-none tracking-[-0.03em] text-[#111110] select-none z-10 mb-[-1.5vw] sm:mb-[-2vw]"
+              style={{ fontFamily: "Aquilaf, serif" }}
+            >
+              FAQ
+            </h1>
 
-      <div className="sticky top-[72px] z-30 border-y border-ink/10 bg-paper/90 backdrop-blur-xl lg:top-[88px]">
-        <div className="container-luxe flex items-center justify-between gap-6 py-3.5">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto sm:gap-2">
+            {/* Hero image taking full width of the screen */}
+            <div className="relative w-full overflow-hidden">
+              <img
+                src={faqHeroImg}
+                alt="Abel Look Atelier FAQ"
+                className="w-full h-auto max-h-[550px] object-cover object-center block"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Category Pills Filter */}
+      <section className="sticky top-[72px] z-30 border-b border-[#E5E2DA] bg-[#F5F4F0]/90 backdrop-blur-md lg:top-[88px]">
+        <div className="mx-auto max-w-4xl px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
             {(["All", ...faqCategories] as Filter[]).map((filter) => (
               <button
                 key={filter}
                 type="button"
                 onClick={() => setFilter(filter)}
-                className={cn(
-                  "shrink-0 rounded-full border px-3.5 py-2 text-[8px] uppercase tracking-micro transition-all duration-300 sm:px-4 sm:text-[9px]",
-                  activeFilter === filter
-                    ? "border-ink bg-ink text-paper"
-                    : "border-ink/15 text-ink/55 hover:border-ink/35 hover:text-ink",
-                )}
+                className={`shrink-0 rounded-full border px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] transition-all duration-200 ${activeFilter === filter
+                    ? "border-[#111110] bg-[#111110] text-[#FAF9F6]"
+                    : "border-[#D6D2C4] bg-white/60 text-[#76736D] hover:border-[#111110] hover:text-[#111110]"
+                  }`}
               >
                 {filter}
               </button>
             ))}
           </div>
-          <span className="hidden shrink-0 text-[8px] uppercase tracking-wide text-ink/35 sm:block">
-            {String(filtered.length).padStart(2, "0")} notes
+          <span className="hidden sm:block text-[9px] uppercase tracking-wider text-[#88857F] shrink-0 font-mono">
+            {String(filtered.length).padStart(2, "0")} questions
           </span>
-        </div>
-      </div>
-
-      <section className="container-luxe pb-20 pt-10 sm:pb-28 sm:pt-14">
-        <div className="mx-auto max-w-5xl">
-          {activeFilter !== "All" && (
-            <p className="mb-8 max-w-md text-[11px] leading-relaxed text-muted">
-              Showing notes on <span className="text-ink">{activeFilter.toLowerCase()}</span>. Switch filters above
-              to explore another part of the studio.
-            </p>
-          )}
-
-          <div className="border-t border-ink/15">
-            {filtered.map((faq, index) => {
-              const isOpen = openIndex === index;
-              const id = `faq-${activeFilter}-${index}`;
-
-              return (
-                <Reveal key={`${faq.category}-${faq.question}`} delay={Math.min(index, 5) * 40}>
-                  <div className="border-b border-ink/10">
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(isOpen ? null : index)}
-                      aria-expanded={isOpen}
-                      aria-controls={id}
-                      className="group grid w-full grid-cols-[30px_1fr_28px] items-start gap-3 py-6 text-left sm:grid-cols-[44px_1fr_32px] sm:gap-5 sm:py-8"
-                    >
-                      <span className="pt-1 text-[8px] uppercase tracking-wide text-ink/30">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span>
-                        <span className="block text-[8px] uppercase tracking-wide text-ink/45 sm:hidden">
-                          {faq.category}
-                        </span>
-                        <span
-                          className={cn(
-                            "mt-1 block text-base font-medium leading-snug tracking-tight transition-colors sm:mt-0 sm:text-lg",
-                            isOpen ? "text-ink" : "text-ink/80 group-hover:text-ink",
-                          )}
-                        >
-                          {faq.question}
-                        </span>
-                        <span className="mt-2 hidden text-[8px] uppercase tracking-wide text-ink/40 sm:block">
-                          {faq.category}
-                        </span>
-                      </span>
-                      <span
-                        className={cn(
-                          "mt-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-300 sm:h-8 sm:w-8",
-                          isOpen
-                            ? "rotate-45 border-ink bg-ink text-paper"
-                            : "border-ink/15 text-ink/50 group-hover:border-ink/40 group-hover:text-ink",
-                        )}
-                      >
-                        <Plus className="h-3.5 w-3.5" strokeWidth={1.25} />
-                      </span>
-                    </button>
-
-                    <div
-                      id={id}
-                      className={cn(
-                        "grid transition-all duration-500 ease-editorial",
-                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="max-w-2xl pb-7 pl-[42px] pr-10 text-[11px] leading-[1.95] text-muted sm:pb-9 sm:pl-[64px] sm:text-[13px]">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-[9px] uppercase tracking-wide text-ink/35">
-              A question we haven’t answered?
-            </p>
-            <a
-              href={INSTAGRAM_DM}
-              target="_blank"
-              rel="noreferrer"
-              className="link-underline text-[9px] uppercase tracking-micro text-ink/65 transition-colors hover:text-ink"
-            >
-              Send a note <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
-            </a>
-          </div>
         </div>
       </section>
 
+      {/* Accordion Questions List matching reference stacked white rows */}
+      <section className="mx-auto max-w-4xl px-6 sm:px-10 py-16 sm:py-24">
+        <div className="space-y-4">
+          {filtered.map((faq, index) => {
+            const isOpen = openIndex === index;
 
+            return (
+              <div
+                key={`${faq.category}-${faq.question}`}
+                className="overflow-hidden border border-[#E5E2DA] bg-white transition-all duration-300 hover:border-[#CDC8BD]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full flex items-center justify-between gap-6 p-7 sm:p-9 text-left transition-colors"
+                >
+                  <div className="pr-4">
+                    <h2 className="font-sans text-[16px] sm:text-[19px] font-medium leading-snug tracking-tight text-[#111110]">
+                      {faq.question}
+                    </h2>
+
+                    {/* Answer displayed directly under question when opened */}
+                    {isOpen && (
+                      <p className="mt-4 font-sans text-[13px] sm:text-[14px] leading-relaxed text-[#55524C] max-w-2xl font-normal">
+                        {faq.answer}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Clean minimal chevron icon */}
+                  <span className="shrink-0 text-[#111110]/70 hover:text-[#111110] transition-transform">
+                    {isOpen ? (
+                      <ChevronUp className="h-5 w-5" strokeWidth={1.5} />
+                    ) : (
+                      <ChevronDown className="h-5 w-5" strokeWidth={1.5} />
+                    )}
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Direct Inquiry */}
+        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E5E2DA] pt-8 text-[11px] text-[#76736D]">
+          <span className="uppercase tracking-[0.16em]">
+            Have a custom inquiry or destination question?
+          </span>
+          <a
+            href={INSTAGRAM_DM}
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline font-medium uppercase tracking-[0.18em] text-[#111110] flex items-center gap-1.5"
+          >
+            Direct Message Us <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </section>
+
+      {/* Keep the Contact Section */}
+      <ContactSection />
     </div>
   );
 }
+
+export default Faq;

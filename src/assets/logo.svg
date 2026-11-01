@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169.78 168.22">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: .39em;
+      }
+
+      .cls-2 {
+        letter-spacing: .52em;
+      }
+
+      .cls-3 {
+        letter-spacing: .5em;
+      }
+
+      .cls-4 {
+        letter-spacing: .38em;
+      }
+
+      .cls-5 {
+        letter-spacing: .4em;
+      }
+
+      .cls-6 {
+        letter-spacing: .4em;
+      }
+
+      .cls-7 {
+        font-family: AgathoRegularCAPS, Agatho;
+        font-size: 16.07px;
+      }
+
+      .cls-7, .cls-8 {
+        fill: #010101;
+      }
+
+      .cls-8 {
+        font-family: Montserrat-Regular, Montserrat;
+        font-size: 7.2px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text class="cls-7" transform="translate(0 121.64)"><tspan class="cls-3" x="0" y="0">ABEL L</tspan><tspan class="cls-2" x="98.08" y="0">O</tspan><tspan class="cls-3" x="117.42" y="0">OK</tspan></text>
+      <text class="cls-8" transform="translate(.39 135.03)"><tspan class="cls-5" x="0" y="0">BE</tspan><tspan class="cls-4" x="16" y="0">A</tspan><tspan class="cls-1" x="23.93" y="0">U</tspan><tspan class="cls-6" x="32.41" y="0">T</tspan><tspan class="cls-5" x="39.39" y="0">Y SA</tspan><tspan class="cls-1" x="66.95" y="0">L</tspan><tspan class="cls-5" x="73.97" y="0">ON</tspan></text>
+      <g>
+        <path d="M47.04.71c-.14-.45-.39-.54-.82-.62-.68-.13-7.03-.12-7.34.07L3.49,101.97c.42.82,1.36.87,1.7-.02l10.53-29.88h42.59l11.34,30.17,15.86.3.52-.81L47.04.71ZM16.63,70.81c-.15,0-.61-.57-.53-.87,6.54-19.47,13.75-38.73,20.02-58.29l21.46,59.17H16.63Z"/>
+        <path d="M129.73,55.48l-.18.9c-4.49.06-9.63.54-12.63,4.31-2.11,2.65-2.22,6.96-2.35,10.27-.41,9.5,1.1,21.27.03,30.34-.06.53-.04.93-.56,1.25h-14.43l-.54-.54v-35.72c-.94-8.37-7.86-10.11-15.15-9.92l.16-1.1.44-.29,45.22.49Z"/>
+        <path d="M169.78,135.03l-1.26,33.19h-84.6v-1.44c5.37.3,12.21-.74,14.21-6.53.26-.76.95-3.83.95-4.47v-20.74h15.33c.28.09.56.58.55.92v30.83c10.5-.45,21.49.59,31.94.02,3.26-.18,7.14-.82,10.14-2.12,10.41-4.49,10.82-19.96,11.31-29.65h1.44Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
