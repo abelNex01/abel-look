@@ -4,6 +4,7 @@ import { Link, useLocation } from "wouter";
 import { INSTAGRAM, INSTAGRAM_DM, INSTAGRAM_HANDLE, navLinks } from "@/data/site";
 import { useBooking } from "@/context/BookingContext";
 import { useCart } from "@/context/CartContext";
+import { usePreloader } from "@/context/PreloaderContext";
 import { cn } from "@/lib/utils";
 import { SearchDialog } from "./SearchDialog";
 import logoSvg from "@/assets/logo.svg";
@@ -16,6 +17,7 @@ export function Navbar() {
   const lastScrollY = useRef(0);
   const { openBooking } = useBooking();
   const { totalItems, openCart } = useCart();
+  const { preloaderDone, isMoving } = usePreloader();
 
   useEffect(() => {
     let ticking = false;
@@ -105,7 +107,13 @@ export function Navbar() {
       >
         <div className="container-luxe relative flex h-[72px] items-center justify-between lg:h-[88px]">
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="Primary navigation">
+          <nav
+            className={cn(
+              "hidden items-center gap-8 lg:flex xl:gap-10 transition-opacity duration-700 ease-out",
+              !isMoving && !preloaderDone ? "opacity-0" : "opacity-100"
+            )}
+            aria-label="Primary navigation"
+          >
             <Link
               href="/shop"
               className={cn(
@@ -139,7 +147,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="-ml-2 inline-flex items-center gap-2 p-2 text-ink lg:hidden"
+            className={cn(
+              "-ml-2 inline-flex items-center gap-2 p-2 text-ink lg:hidden transition-opacity duration-700 ease-out",
+              !isMoving && !preloaderDone ? "opacity-0" : "opacity-100"
+            )}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
           >
@@ -155,14 +166,23 @@ export function Navbar() {
             aria-label="Abel Look home"
           >
             <img
+              id="navbar-logo"
               src={logoSvg}
               alt="Abel Look"
-              className="h-12 w-auto object-contain lg:h-16"
+              className={cn(
+                "h-12 w-auto object-contain lg:h-16 transition-opacity duration-300",
+                !preloaderDone ? "opacity-0" : "opacity-100"
+              )}
             />
           </Link>
 
           {/* Utility navigation */}
-          <div className="flex items-center gap-3 sm:gap-6">
+          <div
+            className={cn(
+              "flex items-center gap-3 sm:gap-6 transition-opacity duration-700 ease-out",
+              !isMoving && !preloaderDone ? "opacity-0" : "opacity-100"
+            )}
+          >
             <button
               type="button"
               onClick={() => setSearchOpen(true)}

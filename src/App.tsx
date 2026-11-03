@@ -7,9 +7,11 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { BookingModal } from "@/components/BookingModal";
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { CartDrawer } from "@/components/CartDrawer";
-import { BackToTop } from "@/components/BackToTop";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { StudioChatbot } from "@/components/StudioChatbot";
 import { BookingProvider } from "@/context/BookingContext";
 import { CartProvider } from "@/context/CartContext";
+import { PreloaderProvider } from "@/context/PreloaderContext";
 
 // Home is loaded eagerly so the landing page renders immediately and first
 import { Home } from "@/pages/Home";
@@ -50,22 +52,25 @@ function Router() {
 
 export default function App() {
   return (
-    <BookingProvider>
-      <CartProvider>
-        <div className="flex min-h-screen flex-col bg-paper">
-          <SmoothScroll />
-          <ScrollManager />
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-          <BookingModal />
-          <CheckoutModal />
-          <CartDrawer />
-          <BackToTop />
-        </div>
-      </CartProvider>
-    </BookingProvider>
+    <PreloaderProvider>
+      <BookingProvider>
+        <CartProvider>
+          <div className="flex min-h-screen flex-col bg-paper">
+            <LoadingScreen />
+            <SmoothScroll />
+            <ScrollManager />
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <BookingModal />
+            <CheckoutModal />
+            <CartDrawer />
+            <StudioChatbot />
+          </div>
+        </CartProvider>
+      </BookingProvider>
+    </PreloaderProvider>
   );
 }
