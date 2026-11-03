@@ -1,5 +1,6 @@
 import { Quote } from "lucide-react";
 import { included, reviews } from "@/data/site";
+import { Reveal } from "@/components/Reveal";
 
 export function Reviews() {
   // Duplicate reviews array to create seamless infinite marquee loop
@@ -8,21 +9,23 @@ export function Reviews() {
   return (
     <section className="overflow-hidden bg-paper py-20 sm:py-28 lg:py-32">
       <div className="container-luxe mb-12 sm:mb-16">
-        <div className="flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <p className="eyebrow text-ink/60">Kind words</p>
-            <h2 className="mt-4 font-serif text-[clamp(2.7rem,5vw,5.2rem)] leading-[0.88] tracking-[-0.03em]">
-              Words from our <em className="italic">brides</em>
-            </h2>
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-ink/60">Kind words</p>
+              <h2 className="mt-4 font-serif text-[clamp(2.7rem,5vw,5.2rem)] leading-[0.88] tracking-[-0.03em]">
+                Words from our <em className="italic">brides</em>
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-ink/65">
+              A few notes from the brides and creative directors who trusted us across Canada.
+            </p>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-ink/65">
-            A few notes from the brides and creative directors who trusted us across Canada.
-          </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* Infinite Horizontal Carousel */}
-      <div className="relative w-full overflow-hidden py-4">
+      <Reveal direction="fade" delay={80} className="relative w-full overflow-hidden py-4">
         {/* Subtle edge fades */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-paper to-transparent sm:w-28" />
@@ -51,17 +54,19 @@ export function Reviews() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       <div className="container-luxe mt-12 sm:mt-16">
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-ink/10 py-5 text-xs font-medium uppercase tracking-micro text-ink/65">
-          {included.map((item, index) => (
-            <span key={item} className="flex items-center gap-6 sm:gap-8">
-              {index > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink/20" />}
-              {item}
-            </span>
-          ))}
-        </div>
+        <Reveal delay={120}>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-ink/10 py-5 text-xs font-medium uppercase tracking-micro text-ink/65">
+            {included.map((item, index) => (
+              <span key={item} className="flex items-center gap-6 sm:gap-8">
+                {index > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink/20" />}
+                {item}
+              </span>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

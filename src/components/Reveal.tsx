@@ -6,9 +6,16 @@ type RevealProps = {
   className?: string;
   delay?: number;
   id?: string;
+  direction?: "up" | "fade" | "scale";
 };
 
-export function Reveal({ children, className, delay = 0, id }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  id,
+  direction = "up",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -32,18 +39,25 @@ export function Reveal({ children, className, delay = 0, id }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -50px 0px" },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
+  const variantClass =
+    direction === "scale"
+      ? "reveal-scale"
+      : direction === "fade"
+        ? "reveal-fade"
+        : "reveal-up";
+
   return (
     <div
       ref={ref}
       id={id}
-      className={cn("reveal", visible && "is-visible", className)}
+      className={cn("reveal", variantClass, visible && "is-visible", className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
