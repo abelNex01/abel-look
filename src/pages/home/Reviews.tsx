@@ -14,7 +14,7 @@ export function Reviews() {
             <div>
               <p className="eyebrow text-ink/60">Kind words</p>
               <h2 className="mt-4 font-serif text-[clamp(2.7rem,5vw,5.2rem)] leading-[0.88] tracking-[-0.03em]">
-                Words from our <em className="italic">brides</em>
+                Words from our <em className="italic">clients</em>
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-ink/65">

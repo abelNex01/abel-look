@@ -1,5 +1,6 @@
 import { Hero, Season, About, EditorialStrip, Reviews } from "./home/index";
 import { ServicesSliderSection } from "@/components/ServicesSliderSection";
+import { AiConsultancySection } from "@/components/AiConsultancySection";
 import { ContactSection } from "@/components/ContactSection";
 
 export function Home() {
@@ -9,6 +10,7 @@ export function Home() {
       <Season />
       <About />
       <ServicesSliderSection />
+      <AiConsultancySection />
       <EditorialStrip />
       <Reviews />
       <ContactSection />

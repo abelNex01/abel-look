@@ -30,6 +30,21 @@ export function StudioChatbot() {
     }
   }, [messages, isOpen]);
 
+  useEffect(() => {
+    const handleOpenChat = (e: Event) => {
+      const customEvent = e as CustomEvent<{ prompt?: string }>;
+      setIsOpen(true);
+      if (customEvent.detail?.prompt) {
+        handleSend(customEvent.detail.prompt);
+      }
+    };
+
+    window.addEventListener("open-atelier-chat", handleOpenChat as EventListener);
+    return () => {
+      window.removeEventListener("open-atelier-chat", handleOpenChat as EventListener);
+    };
+  }, [messages]);
+
   const handleSend = async (customPrompt?: string) => {
     const textToSend = customPrompt || input.trim();
     if (!textToSend || loading) return;
