@@ -45,7 +45,7 @@ export function ServicesSliderSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-[72px] overflow-hidden border-b border-ink/10 bg-[#FAF9F6] py-14 sm:py-20 lg:scroll-mt-[88px] lg:py-28"
+      className="scroll-mt-[72px] overflow-hidden border-b border-ink/10 bg-[#FAF9F6] py-14 sm:py-20 lg:scroll-mt-[68px] lg:py-28"
     >
       <div className="container-luxe">
         {/* Top Header */}
@@ -190,6 +190,8 @@ export function ServicesSliderSection() {
                   <img
                     src={service.image}
                     alt={service.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover grayscale transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 opacity-75 group-hover:opacity-100"
                   />
                 </button>
@@ -236,6 +238,8 @@ export function ServicesSliderSection() {
                   <img
                     src={service.image}
                     alt={service.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover grayscale transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 opacity-75 group-hover:opacity-100"
                   />
                 </button>

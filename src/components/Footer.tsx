@@ -150,7 +150,7 @@ export function Footer() {
                 <div className="flex flex-col space-y-3.5">
                   {[
                     { to: "/#about", label: "About" },
-                    { to: "/shop", label: "Shop" },
+                    { to: "/gallery", label: "Gallery" },
                     { to: "/pricing", label: "Pricing" },
                     { to: "/faq", label: "FAQ" },
                   ].map(({ to, label }) => (

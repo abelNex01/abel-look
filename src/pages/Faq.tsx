@@ -34,12 +34,14 @@ export function Faq() {
               FAQ
             </h1>
 
-            {/* Hero image taking full width of the screen */}
+            {/* Hero image taking full width of the screen with adjusted vertical positioning */}
             <div className="relative w-full overflow-hidden">
               <img
                 src={faqHeroImg}
                 alt="Abel Look Atelier FAQ"
-                className="w-full h-auto max-h-[550px] object-cover object-center block"
+                loading="eager"
+                decoding="async"
+                className="w-full h-[320px] sm:h-[420px] md:h-[500px] lg:h-[580px] object-cover object-[center_20%] block"
               />
             </div>
           </div>
@@ -47,7 +49,7 @@ export function Faq() {
       </section>
 
       {/* Category Pills Filter */}
-      <section className="sticky top-[72px] z-30 border-b border-[#E5E2DA] bg-[#F5F4F0]/90 backdrop-blur-md lg:top-[88px]">
+      <section className="sticky top-[72px] z-30 border-b border-[#E5E2DA] bg-[#F5F4F0]/90 backdrop-blur-md lg:top-[68px]">
         <div className="mx-auto max-w-4xl px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4">
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
             {(["All", ...faqCategories] as Filter[]).map((filter) => (
@@ -56,8 +58,8 @@ export function Faq() {
                 type="button"
                 onClick={() => setFilter(filter)}
                 className={`shrink-0 rounded-full border px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] transition-all duration-200 ${activeFilter === filter
-                    ? "border-[#111110] bg-[#111110] text-[#FAF9F6]"
-                    : "border-[#D6D2C4] bg-white/60 text-[#76736D] hover:border-[#111110] hover:text-[#111110]"
+                  ? "border-[#111110] bg-[#111110] text-[#FAF9F6]"
+                  : "border-[#D6D2C4] bg-white/60 text-[#76736D] hover:border-[#111110] hover:text-[#111110]"
                   }`}
               >
                 {filter}

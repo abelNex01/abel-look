@@ -104,7 +104,9 @@ export function StudioChatbot() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[420px] max-h-[85vh] sm:max-h-[600px] flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-paper shadow-[0_28px_80px_rgba(17,17,16,0.32)] pointer-events-auto"
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[420px] max-h-[85vh] sm:max-h-[600px] flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-paper shadow-[0_28px_80px_rgba(17,17,16,0.32)] pointer-events-auto overscroll-contain"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-ink/10 bg-sand/40 px-5 py-4">
@@ -132,7 +134,12 @@ export function StudioChatbot() {
               </div>
 
               {/* Messages Scroll Area */}
-              <div className="flex h-[380px] sm:h-[420px] flex-col gap-3.5 overflow-y-auto p-4">
+              <div
+                data-lenis-prevent
+                onWheel={(e) => e.stopPropagation()}
+                onTouchMove={(e) => e.stopPropagation()}
+                className="flex h-[380px] sm:h-[420px] flex-col gap-3.5 overflow-y-auto overscroll-contain p-4"
+              >
                 {messages.map((msg, i) => (
                   <div
                     key={i}
@@ -192,7 +199,7 @@ export function StudioChatbot() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about bridal looks, pricing, products..."
+                    placeholder="Ask about bridal looks, pricing, gallery..."
                     className="flex-1 bg-transparent text-xs text-ink placeholder:text-muted/60 focus:outline-hidden"
                   />
                   <button

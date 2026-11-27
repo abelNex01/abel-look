@@ -1,9 +1,8 @@
 import { useEffect, useState, useRef, type MouseEvent } from "react";
-import { ArrowUpRight, Menu, Search, X, ShoppingBag, Instagram } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X, Instagram } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { INSTAGRAM, INSTAGRAM_DM, INSTAGRAM_HANDLE, navLinks } from "@/data/site";
 import { useBooking } from "@/context/BookingContext";
-import { useCart } from "@/context/CartContext";
 import { usePreloader } from "@/context/PreloaderContext";
 import { cn } from "@/lib/utils";
 import { SearchDialog } from "./SearchDialog";
@@ -16,7 +15,6 @@ export function Navbar() {
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
   const { openBooking } = useBooking();
-  const { totalItems, openCart } = useCart();
   const { preloaderDone, isMoving } = usePreloader();
 
   useEffect(() => {
@@ -105,7 +103,7 @@ export function Navbar() {
           !visible && "-translate-y-full"
         )}
       >
-        <div className="container-luxe relative flex h-[72px] items-center justify-between lg:h-[88px]">
+        <div className="container-luxe relative flex h-[72px] items-center justify-between lg:h-[68px]">
           {/* Desktop navigation */}
           <nav
             className={cn(
@@ -115,13 +113,13 @@ export function Navbar() {
             aria-label="Primary navigation"
           >
             <Link
-              href="/shop"
+              href="/gallery"
               className={cn(
                 "link-underline text-xs uppercase tracking-micro text-ink/75 transition-colors hover:text-ink",
-                location === "/shop" && "font-semibold text-ink",
+                location === "/gallery" && "font-semibold text-ink",
               )}
             >
-              Shop
+              Gallery
             </Link>
             <Link
               href="/pricing"
@@ -170,7 +168,7 @@ export function Navbar() {
               src={logoSvg}
               alt="Abel Look"
               className={cn(
-                "h-12 w-auto object-contain lg:h-16 transition-opacity duration-300",
+                "h-11 w-auto object-contain lg:h-12 transition-opacity duration-300",
                 !preloaderDone ? "opacity-0" : "opacity-100"
               )}
             />
@@ -207,21 +205,6 @@ export function Navbar() {
             >
               <Instagram className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
             </a>
-
-            {/* Shopping Bag Button before Booking (desktop/tablet only) */}
-            <button
-              type="button"
-              onClick={openCart}
-              className="hidden lg:inline-flex relative p-2 text-ink/80 transition-colors hover:text-ink items-center"
-              aria-label="View shopping bag"
-            >
-              <ShoppingBag className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
-              {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[9px] font-mono font-medium text-paper">
-                  {totalItems}
-                </span>
-              )}
-            </button>
 
             <button
               type="button"
@@ -268,22 +251,15 @@ export function Navbar() {
               />
             </Link>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openCart();
-                }}
-                className="relative p-2 text-ink"
-                aria-label="View shopping bag"
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noreferrer"
+                className="p-2 text-ink"
+                aria-label="Instagram profile"
               >
-                <ShoppingBag className="h-5 w-5" strokeWidth={1.25} />
-                {totalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[9px] font-mono font-medium text-paper">
-                    {totalItems}
-                  </span>
-                )}
-              </button>
+                <Instagram className="h-5 w-5" strokeWidth={1.25} />
+              </a>
               <button
                 type="button"
                 onClick={() => {

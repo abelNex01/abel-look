@@ -6,7 +6,7 @@ export const INSTAGRAM_DM = "https://ig.me/m/abel_look";
 export const INSTAGRAM_HANDLE = "@abel_look";
 
 export const navLinks = [
-  { label: "Shop", href: "/shop" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
 ];
@@ -484,6 +484,12 @@ export const faqs: Faq[] = [
 ];
 
 export const searchItems = [
+  {
+    label: "Artistry gallery",
+    category: "Portfolio",
+    href: "/gallery",
+    keywords: "gallery bridal habesha hair photos portfolio editorial looks",
+  },
   {
     label: "Bridal glam & hair",
     category: "Package",

@@ -51,9 +51,9 @@ export function LoadingScreen() {
     const lg = window.innerWidth >= 1024;
     return {
       x: window.innerWidth / 2,
-      y: lg ? 44 : 36,
-      width: lg ? 64 : 48,
-      height: lg ? 64 : 48,
+      y: lg ? 34 : 36,
+      width: lg ? 48 : 48,
+      height: lg ? 48 : 48,
     };
   };
 

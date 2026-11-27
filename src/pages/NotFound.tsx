@@ -12,9 +12,9 @@ const suggestions = [
     image: "slide1" as const,
   },
   {
-    label: "Atelier boutique",
-    note: "Curated bridal care & beauty",
-    href: "/shop",
+    label: "Artistry gallery",
+    note: "Timeless bridal & editorial looks",
+    href: "/gallery",
     image: "slide3" as const,
   },
   {
@@ -29,7 +29,7 @@ export function NotFound() {
   const { openBooking } = useBooking();
   return (
     <div className="animate-page-in">
-      <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-paper px-5 py-20 sm:min-h-[calc(100svh-88px)]">
+      <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-paper px-5 py-20 sm:min-h-[calc(100svh-68px)]">
         <p
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[58%] select-none font-serif text-[clamp(12rem,34vw,32rem)] leading-none tracking-[-0.06em] text-outline"

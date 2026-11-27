@@ -5,11 +5,11 @@ import { Reveal } from "@/components/Reveal";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-[72px] border-y border-ink/10 bg-sand py-20 sm:py-28 lg:scroll-mt-[88px] lg:py-32">
+    <section id="about" className="scroll-mt-[72px] border-y border-ink/10 bg-sand py-20 sm:py-28 lg:scroll-mt-[68px] lg:py-32">
       <div className="container-luxe">
         <Reveal>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-ink/10 py-5 text-xs font-medium uppercase tracking-micro text-ink/65 sm:gap-x-10">
-            {["About the artist", "Since 2018", "Calgary, Canada", "Habesha heritage"].map((item, index) => (
+            {["About the artist", "A decade of artistry", "Calgary, Canada", "Habesha heritage"].map((item, index) => (
               <span key={item} className="flex items-center gap-5 sm:gap-8">
                 {index > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink/25" />}
                 {item}
@@ -25,8 +25,10 @@ export function About() {
               Where <em className="italic">radiance</em> meets heritage
             </h2>
             <p className="mt-8 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-              Abel Look is a premier Calgary, Canada atelier for brides who want to be recognised as themselves — only more
-              luminous. Founded in 2018, the studio pairs editorial precision with deep respect for heritage and individuality.
+              With over a decade of experience in the beauty industry, Abel is a passionate makeup artist and hairstylist dedicated to creating timeless, refined, and beautifully personalized looks.
+            </p>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+              Combining technical expertise with a strong eye for detail, Abel believes that true beauty lies in enhancing each client’s individual features and natural elegance. His approach is centered on understanding every client’s vision—providing a personalized experience and delivering results that reflect their unique style and personality.
             </p>
 
             <div className="mt-8 flex items-center gap-4">
@@ -60,20 +62,17 @@ export function About() {
                   </div>
                   <div className="absolute -right-3 top-8 flex h-16 w-16 rotate-6 flex-col items-center justify-center rounded-full border border-ink/15 bg-paper/85 text-center backdrop-blur-md">
                     <span className="font-serif text-lg leading-none">AL</span>
-                    <span className="mt-1 text-[5px] uppercase tracking-wide text-ink/45">Est. 2018</span>
+                    <span className="mt-1 text-[5px] uppercase tracking-wide text-ink/45">10+ Years</span>
                   </div>
                 </div>
               </Reveal>
 
               <Reveal delay={180} className="w-full sm:pb-6 lg:pb-0">
                 <p className="text-sm leading-relaxed text-muted sm:text-base">
-                  His work lives between restraint and romance. Each look is built around bone structure, skin and
-                  story — never a template. The finish is polished, never predictable.
+                  Known for his creativity, professionalism, and attention to detail, Abel takes pride in creating beautiful transformations while ensuring every client feels confident, comfortable, and exceptional.
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-                  From Calgary studios to destination ceremonies across Canada, every booking is private and unhurried. You are
-                  the only client on the day. The kit is curated, the schedule is considered, and the room stays
-                  calm.
+                  Whether preparing for a special occasion or simply looking to elevate your everyday look, Abel brings artistry, experience, and passion to every appointment.
                 </p>
                 <div className="mt-8 border-t border-ink/10 pt-6">
                   <p className="font-serif text-[1.45rem] italic leading-snug text-ink/85">

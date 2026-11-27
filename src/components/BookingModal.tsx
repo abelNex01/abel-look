@@ -1,39 +1,34 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { X, CheckCircle2, ArrowUpRight, Sparkles, Calendar, MapPin, User, Mail, Phone } from "lucide-react";
+import React, { useState, useEffect, type FormEvent } from "react";
 import { useBooking } from "@/context/BookingContext";
-import { INSTAGRAM, INSTAGRAM_HANDLE } from "@/data/site";
+import reservationBg from "@/assets/slides/slide1.webp";
 
-const servicesList = [
-  "Bridal Makeup",
-  "Traditional Habesha Makeup",
-  "Special Occasion Makeup",
-  "Photoshoot & Editorial Makeup",
-  "Hair Styling",
-  "Brow & Lash Services",
-  "Henna Art",
-  "Makeup Training & Consultation",
-];
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+}
+
+function InputField({ label, ...props }: InputFieldProps) {
+  return (
+    <div>
+      <label className="block text-[0.62rem] uppercase tracking-[0.2em] text-[#6F6A62] mb-1 font-sans">
+        {label}
+      </label>
+      <input
+        className="w-full bg-transparent border-b border-ink/25 py-2 text-[0.85rem] text-ink outline-hidden transition-colors focus:border-ink font-sans placeholder:text-muted/40"
+        {...props}
+      />
+    </div>
+  );
+}
 
 export function BookingModal() {
   const { isOpen, selectedService, closeBooking } = useBooking();
-
-  const [service, setService] = useState(selectedService || servicesList[0]);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [date, setDate] = useState("");
-  const [city, setCity] = useState("Calgary, Canada");
-  const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [result, setResult] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [service, setService] = useState(selectedService || "Bridal Hair & Makeup");
 
   useEffect(() => {
     if (selectedService) {
-      const match = servicesList.find((s) =>
-        s.toLowerCase().includes(selectedService.toLowerCase())
-      );
-      if (match) setService(match);
-      else setService(selectedService);
+      setService(selectedService);
     }
   }, [selectedService]);
 
@@ -55,232 +50,185 @@ export function BookingModal() {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    setLoading(true);
+    setResult("Sending…");
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
-  };
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
 
-  const handleReset = () => {
-    setSubmitted(false);
-    setName("");
-    setEmail("");
-    setPhone("");
-    setDate("");
-    setNotes("");
-    closeBooking();
+    if (web3Key) {
+      formData.append("access_key", web3Key);
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await response.json();
+        if (data.success) {
+          setResult("Your reservation inquiry has been submitted. We'll be in touch within 24 hours.");
+          form.reset();
+        } else {
+          setResult(data.message || "Something went wrong. Please try again.");
+        }
+      } catch {
+        setResult("An error occurred. Please reach out to us at Abellook2022@gmail.com.");
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      setTimeout(() => {
+        setResult("Your reservation inquiry has been submitted. We'll be in touch within 24 hours.");
+        setLoading(false);
+        form.reset();
+      }, 500);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 md:p-8">
-      {/* Backdrop */}
+    <div
+      data-lenis-prevent
+      className="fixed inset-0 z-[140] flex items-center justify-center p-3 sm:p-6 overflow-y-auto overscroll-contain animate-fadeIn"
+      onWheel={(e) => e.stopPropagation()}
+    >
+      {/* Backdrop without expensive blur */}
       <div
-        className="fixed inset-0 bg-ink/75 backdrop-blur-md transition-opacity duration-300"
+        className="fixed inset-0 bg-ink/75 transition-opacity duration-200"
         onClick={closeBooking}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog */}
-      <div className="animate-modal-in relative z-10 w-full max-w-2xl overflow-hidden border border-ink/15 bg-paper shadow-[0_35px_90px_rgba(0,0,0,0.35)]">
-        {/* Top Header */}
-        <div className="flex items-center justify-between border-b border-ink/10 bg-sand/60 px-6 py-5 sm:px-8">
-          <div>
-            <p className="eyebrow text-ink/50">Private Atelier Inquiries</p>
-            <h2 className="mt-1 font-serif text-2xl font-light tracking-tight text-ink sm:text-3xl">
-              Reserve Your Date
-            </h2>
-          </div>
+      {/* Main Split Reservation Container */}
+      <div
+        data-lenis-prevent
+        className="relative z-10 w-full max-w-5xl my-auto overflow-hidden flex flex-col lg:flex-row bg-[#FAF9F6] border border-ink/15 shadow-[0_24px_70px_rgba(0,0,0,0.35)] animate-scaleUp will-change-transform"
+      >
+        {/* Left — Image & Atmospheric Overlay */}
+        <div className="relative lg:w-1/2 min-h-[220px] lg:min-h-full overflow-hidden">
+          <img
+            src={reservationBg}
+            alt="Abel Look Bridal Reservation"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/15 to-black/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/70" />
+
+          {/* Close button */}
           <button
             type="button"
             onClick={closeBooking}
-            className="group -mr-2 rounded-full p-2.5 text-ink/50 transition-colors hover:bg-ink/5 hover:text-ink"
-            aria-label="Close modal"
+            className="absolute top-5 left-5 flex items-center gap-1.5 text-white/90 hover:text-white transition-opacity duration-200 z-20 cursor-pointer text-[0.65rem] tracking-[0.2em] uppercase font-sans"
           >
-            <X className="h-5 w-5 transition-transform duration-200 group-hover:rotate-90" />
+            ← Close
           </button>
+
+          {/* Overlay text */}
+          <div className="absolute bottom-8 left-8 right-8 z-10 text-white">
+            <p className="mb-2 text-[0.62rem] uppercase tracking-[0.24em] font-sans text-white/70">
+              Abel Look Atelier
+            </p>
+            <p
+              className="text-[clamp(1.6rem,3.2vw,2.4rem)] leading-[1.1] text-white"
+              style={{ fontFamily: "Aquilaf, serif" }}
+            >
+              Secure your
+              <br />
+              date today
+            </p>
+          </div>
         </div>
 
-        {/* Modal Body */}
-        <div className="max-h-[80vh] overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
-          {submitted ? (
-            <div className="py-8 text-center sm:py-12">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper">
-                <CheckCircle2 className="h-7 w-7" />
-              </div>
-              <h3 className="mt-5 font-serif text-3xl font-light text-ink">
-                Inquiry Received
-              </h3>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-                Thank you, <span className="font-semibold text-ink">{name}</span>. Your date request for <span className="font-semibold text-ink">{date || "your celebration"}</span> has been safely delivered. We review every booking personally and reply within 24–48 hours.
-              </p>
-              <div className="mt-8 flex justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="rounded-full bg-ink px-8 py-3.5 text-xs font-medium uppercase tracking-micro text-paper transition-colors hover:bg-ink/85"
-                >
-                  Close Window
-                </button>
-              </div>
+        {/* Right — Reservation Form */}
+        <div
+          data-lenis-prevent
+          className="lg:w-1/2 p-6 sm:p-10 lg:p-12 overflow-y-auto max-h-[85vh] lg:max-h-[88vh] bg-[#FAF9F6] overscroll-contain"
+        >
+          <p className="text-[0.62rem] uppercase tracking-[0.22em] text-[#6F6A62] mb-2 font-sans">
+            Reservation
+          </p>
+
+          <h2
+            className="text-[1.9rem] text-[#111110] mb-1.5 leading-[1.15]"
+            style={{ fontFamily: "Aquilaf, serif" }}
+          >
+            Atelier Reservation
+          </h2>
+
+          <p className="text-[0.78rem] text-[#6F6A62] mb-7 leading-relaxed font-sans">
+            Call us at +1 (587) 719-3435 or complete the inquiry form below.
+          </p>
+
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InputField label="Your Name" type="text" name="name" placeholder="Full name" required autoComplete="off" />
+              <InputField label="Phone Number" type="tel" name="phone" placeholder="+1 (587) 000-0000" required autoComplete="off" />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Service Selection */}
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                  Select Service
-                </label>
-                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {servicesList.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setService(item)}
-                      className={`flex items-center justify-between border px-4 py-3 text-left text-xs uppercase tracking-micro transition-all ${
-                        service === item
-                          ? "border-ink bg-ink text-paper font-semibold shadow-sm"
-                          : "border-ink/15 bg-white text-ink/75 hover:border-ink/40"
-                      }`}
-                    >
-                      <span className="truncate">{item}</span>
-                      {service === item && <Sparkles className="h-3.5 w-3.5 shrink-0" />}
-                    </button>
-                  ))}
-                </div>
-              </div>
 
-              {/* Name & Email */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="modal-name" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                    Your Name *
-                  </label>
-                  <div className="relative mt-1.5">
-                    <User className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" />
-                    <input
-                      id="modal-name"
-                      required
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Jane Doe"
-                      className="w-full border border-ink/15 bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink"
-                    />
-                  </div>
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InputField label="Email Address" type="email" name="email" placeholder="your@email.com" required autoComplete="off" />
+              <InputField label="Wedding / Event Date" type="date" name="date" required autoComplete="off" />
+            </div>
 
-                <div>
-                  <label htmlFor="modal-email" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                    Email Address *
-                  </label>
-                  <div className="relative mt-1.5">
-                    <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" />
-                    <input
-                      id="modal-email"
-                      required
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="jane@example.com"
-                      className="w-full border border-ink/15 bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink"
-                    />
-                  </div>
-                </div>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InputField label="City / Location" type="text" name="address" placeholder="Calgary, Banff, etc." defaultValue="Calgary, Canada" required autoComplete="off" />
+              <InputField label="Province / State" type="text" name="province" placeholder="Alberta, Canada" defaultValue="Alberta" required autoComplete="off" />
+            </div>
 
-              {/* Phone & Date */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="modal-phone" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                    Phone / Mobile
-                  </label>
-                  <div className="relative mt-1.5">
-                    <Phone className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" />
-                    <input
-                      id="modal-phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="(403) 000-0000"
-                      className="w-full border border-ink/15 bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink"
-                    />
-                  </div>
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InputField
+                label="Service Type"
+                type="text"
+                name="service"
+                placeholder="Bridal, Habesha, Editorial, etc."
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                required
+                autoComplete="off"
+              />
+              <InputField label="Event Venue" type="text" name="location" placeholder="Venue or Hotel" autoComplete="off" />
+            </div>
 
-                <div>
-                  <label htmlFor="modal-date" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                    Desired Date *
-                  </label>
-                  <div className="relative mt-1.5">
-                    <Calendar className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" />
-                    <input
-                      id="modal-date"
-                      required
-                      type="date"
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="w-full border border-ink/15 bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors focus:border-ink"
-                    />
-                  </div>
-                </div>
-              </div>
+            <div>
+              <label className="block text-[0.62rem] uppercase tracking-[0.2em] text-[#6F6A62] mb-1 font-sans">
+                Additional Details
+              </label>
+              <textarea
+                name="message"
+                placeholder="Tell us about your wedding timeline, bridal party size, or specific cultural requirements…"
+                rows={3}
+                required
+                autoComplete="off"
+                className="w-full bg-transparent border-b border-ink/25 py-2 text-[0.85rem] text-ink outline-hidden transition-colors focus:border-ink font-sans placeholder:text-muted/40 resize-none"
+              />
+            </div>
 
-              {/* Location (Calgary & Canada focus) */}
-              <div>
-                <label htmlFor="modal-city" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                  Location (Canada)
-                </label>
-                <div className="relative mt-1.5">
-                  <MapPin className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" />
-                  <input
-                    id="modal-city"
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="Calgary, Banff, Canmore, Toronto, etc."
-                    className="w-full border border-ink/15 bg-white py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink"
-                  />
-                </div>
-              </div>
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full sm:w-auto px-8 py-3.5 border border-ink bg-ink text-paper text-[0.68rem] uppercase tracking-[0.2em] transition-all duration-200 hover:bg-transparent hover:text-ink disabled:opacity-50 cursor-pointer"
+              >
+                {loading ? "Sending…" : "Submit Reservation →"}
+              </button>
+            </div>
 
-              {/* Notes */}
-              <div>
-                <label htmlFor="modal-notes" className="block text-xs font-medium uppercase tracking-micro text-ink/70">
-                  Notes / Timeline / Party Size
-                </label>
-                <textarea
-                  id="modal-notes"
-                  rows={3}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Share details about your day, number of guests needing hair/makeup, or specific timing requirements..."
-                  className="mt-1.5 w-full border border-ink/15 bg-white p-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink"
-                />
-              </div>
-
-              {/* Submit */}
-              <div className="flex flex-col items-center justify-between gap-4 border-t border-ink/10 pt-5 sm:flex-row">
-                <p className="text-xs text-muted">
-                  Replies sent within 24–48 hours · Calgary, Canada
-                </p>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-xs font-medium uppercase tracking-micro text-paper transition-all hover:bg-ink/85 disabled:opacity-60 sm:w-auto"
-                >
-                  {isSubmitting ? "Submitting..." : "Send Request"}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </form>
-          )}
+            {result && (
+              <p
+                className={`text-[0.8rem] leading-relaxed font-sans pt-1 ${result.includes("submitted") ? "text-emerald-700" : "text-rose-600"
+                  }`}
+              >
+                {result}
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </div>
   );
 }
 
+export default BookingModal;

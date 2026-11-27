@@ -23,7 +23,7 @@ export function EditorialStrip() {
     <section
       ref={sectionRef}
       id="editorial"
-      className="scroll-mt-[72px] overflow-hidden py-20 text-[#f2e4d4] sm:py-24 lg:scroll-mt-[88px] lg:py-28 bg-[#35292d] will-change-transform"
+      className="scroll-mt-[72px] overflow-hidden py-20 text-[#f2e4d4] sm:py-24 lg:scroll-mt-[68px] lg:py-28 bg-[#35292d] will-change-transform"
     >
       <motion.div
         style={{ scale: sectionScale, borderRadius: sectionRadius }}
