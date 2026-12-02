@@ -17,7 +17,7 @@ export function Terms() {
           <>
             Terms of
             <br />
-            <em className="italic">Service &amp; Booking.</em>
+            <em className="italic">Service Booking</em>
           </>
         }
         description={
@@ -80,7 +80,7 @@ export function Terms() {
               <div id="reservations" className="scroll-mt-32 space-y-4">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 01</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Bookings &amp; Retainers
+                  Bookings and Retainers
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -97,7 +97,7 @@ export function Terms() {
               <div id="trials" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 02</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Bridal Trials &amp; Previews
+                  Bridal Trials and Previews
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -114,7 +114,7 @@ export function Terms() {
               <div id="habesha-bridal" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 03</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Traditional Habesha &amp; Multi-Ceremony Services
+                  Traditional Habesha and Multi Ceremony Services
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -131,7 +131,7 @@ export function Terms() {
               <div id="payments" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 04</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Payment Schedules &amp; Additions
+                  Payment Schedules and Additions
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -148,7 +148,7 @@ export function Terms() {
               <div id="cancellations" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 05</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Cancellations &amp; Date Changes
+                  Cancellations and Date Changes
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -165,7 +165,7 @@ export function Terms() {
               <div id="travel" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 06</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Travel, Banff/Canmore &amp; Destination Weddings
+                  Travel and Destination Weddings
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -182,7 +182,7 @@ export function Terms() {
               <div id="hygiene" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 07</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Studio Standards &amp; Sanitation
+                  Studio Standards and Sanitation
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>

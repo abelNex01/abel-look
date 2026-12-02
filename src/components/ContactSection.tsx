@@ -14,15 +14,38 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate smooth submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 700);
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (web3Key) {
+      try {
+        const payload = new FormData();
+        payload.append("access_key", web3Key);
+        payload.append("name", formData.name);
+        payload.append("email", formData.email);
+        payload.append("service", formData.service);
+        payload.append("date", formData.date);
+        payload.append("message", formData.message);
+
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: payload,
+        });
+        const data = await res.json();
+        if (data.success) {
+          setSubmitted(true);
+        }
+      } finally {
+        setIsSubmitting(false);
+      }
+    } else {
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setSubmitted(true);
+      }, 700);
+    }
   };
 
   return (

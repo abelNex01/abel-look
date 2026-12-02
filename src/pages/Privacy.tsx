@@ -12,9 +12,9 @@ export function Privacy() {
         eyebrow="Client Care & Discretion"
         title={
           <>
-            Privacy &amp;
+            Privacy
             <br />
-            <em className="italic">Discretion Policy.</em>
+            <em className="italic">Discretion Policy</em>
           </>
         }
         description={
@@ -38,7 +38,7 @@ export function Privacy() {
               <p className="text-[9px] uppercase tracking-wide text-ink/50 font-medium">Policy Index</p>
               <nav className="flex flex-col space-y-3 text-[13px] text-muted">
                 <a href="#collection" className="hover:text-ink transition-colors">1. Information We Collect</a>
-                <a href="#services-data" className="hover:text-ink transition-colors">2. Bridal &amp; Service Customization</a>
+                <a href="#services-data" className="hover:text-ink transition-colors">2. Bridal Service Customization</a>
                 <a href="#editorial-consent" className="hover:text-ink transition-colors">3. Instagram &amp; Editorial Image Rights</a>
                 <a href="#confidentiality" className="hover:text-ink transition-colors">4. Non-Disclosure &amp; VIP Discretion</a>
                 <a href="#data-security" className="hover:text-ink transition-colors">5. Security, Payments &amp; Retention</a>
@@ -95,7 +95,7 @@ export function Privacy() {
               <div id="services-data" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 02</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Bridal &amp; Service Customization
+                  Bridal Service Customization
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -115,7 +115,7 @@ export function Privacy() {
               <div id="editorial-consent" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 03</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Instagram &amp; Editorial Image Rights (@abel_look)
+                  Instagram and Editorial Image Rights
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -132,7 +132,7 @@ export function Privacy() {
               <div id="confidentiality" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 04</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Non-Disclosure &amp; VIP Discretion
+                  Non Disclosure and VIP Discretion
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -149,7 +149,7 @@ export function Privacy() {
               <div id="data-security" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 05</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Security, Payments &amp; Retention
+                  Security  Payments and Retention
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>
@@ -163,7 +163,7 @@ export function Privacy() {
               <div id="client-rights" className="scroll-mt-32 space-y-4 pt-6 border-t border-ink/10">
                 <span className="text-[9px] uppercase tracking-widest text-ink/40">Section 06</span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink" style={{ fontFamily: "Aquilaf, serif" }}>
-                  Your Rights &amp; Studio Inquiries
+                  Your Rights and Studio Inquiries
                 </h2>
                 <div className="text-[13px] sm:text-[14px] leading-relaxed text-muted space-y-3">
                   <p>

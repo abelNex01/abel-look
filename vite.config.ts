@@ -16,6 +16,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ["react", "react-dom", "wouter", "lucide-react"],
+          motion: ["framer-motion"],
         },
       },
     },

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
+import { MotionConfig } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ScrollManager } from "@/components/ScrollManager";
@@ -48,21 +49,23 @@ function Router() {
 
 export default function App() {
   return (
-    <PreloaderProvider>
-      <BookingProvider>
-        <div className="flex min-h-screen flex-col bg-paper">
-          <LoadingScreen />
-          <SmoothScroll />
-          <ScrollManager />
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-          <BookingModal />
-          <StudioChatbot />
-        </div>
-      </BookingProvider>
-    </PreloaderProvider>
+    <MotionConfig reducedMotion="user">
+      <PreloaderProvider>
+        <BookingProvider>
+          <div className="flex min-h-screen flex-col bg-paper">
+            <LoadingScreen />
+            <SmoothScroll />
+            <ScrollManager />
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <BookingModal />
+            <StudioChatbot />
+          </div>
+        </BookingProvider>
+      </PreloaderProvider>
+    </MotionConfig>
   );
 }

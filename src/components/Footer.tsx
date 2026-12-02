@@ -34,14 +34,15 @@ export function Footer() {
     <footer style={{ backgroundColor: "#35292d" }}>
       {/* Cinematic CTA Banner */}
       <Reveal>
-        <div
-          className="relative w-full px-8 md:px-16 lg:px-24 py-24 md:py-32 lg:py-40 flex items-center"
-          style={{
-            backgroundImage: `url(${cardbg})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
+        <div className="relative w-full overflow-hidden px-8 md:px-16 lg:px-24 py-24 md:py-32 lg:py-40 flex items-center">
+          <img
+            src={cardbg}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
           {/* Dark gradient overlay for readability */}
           <div
             className="absolute inset-0"

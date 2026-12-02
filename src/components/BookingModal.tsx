@@ -90,6 +90,9 @@ export function BookingModal() {
   return (
     <div
       data-lenis-prevent
+      role="dialog"
+      aria-modal="true"
+      aria-label="Atelier Reservation"
       className="fixed inset-0 z-[140] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto overscroll-contain animate-fadeIn"
       onWheel={(e) => e.stopPropagation()}
     >

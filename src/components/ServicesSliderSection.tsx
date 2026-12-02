@@ -98,43 +98,121 @@ export function ServicesSliderSection() {
           </div>
         </div>
 
-        {/* Mobile-Only Header: Prominently displays the service title and detail on smaller screens */}
+        {/* Mobile & Tablet Unified Showcase (< lg): Image + Text + Thumbnails together */}
         <div className="mt-8 lg:hidden">
-          <span className="text-[9px] uppercase tracking-[0.22em] text-ink/50 font-mono">
-            {active.subcategory}
-          </span>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.name}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4 }}
-            >
-              <h3
-                className="mt-2 font-serif text-[28px] sm:text-[34px] font-light leading-tight tracking-tight text-[#111110]"
-                style={{ fontFamily: "Aquilaf, serif" }}
-              >
-                {active.name}
-              </h3>
-              <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#6F6A62] font-light">
-                {active.description}
-              </p>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center">
+            {/* Centerpiece Image */}
+            <div className="sm:col-span-6">
               <Link
                 href="/pricing"
-                className="mt-3.5 inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#111110] border-b border-[#111110] pb-0.5"
+                className="group relative w-full aspect-[4/5] overflow-hidden border border-ink/15 shadow-[0_16px_44px_rgba(17,17,16,0.12)] block bg-[#111110]"
               >
-                Explore pricing <ArrowUpRight className="h-3 w-3" />
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={active.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: "easeInOut" }}
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <img
+                      src={active.image}
+                      alt={active.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </Link>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+
+            {/* Service Details paired beside/below image */}
+            <div className="sm:col-span-6 flex flex-col justify-center">
+              <span className="text-[9px] uppercase tracking-[0.22em] text-ink/50 font-mono">
+                {active.subcategory}
+              </span>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <h3
+                    className="mt-2 font-serif text-[28px] sm:text-[34px] font-light leading-[1.05] tracking-tight text-[#111110]"
+                    style={{ fontFamily: "Aquilaf, serif" }}
+                  >
+                    {active.name}
+                  </h3>
+                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#6F6A62] font-light">
+                    {active.description}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between gap-4">
+                    <Link
+                      href="/pricing"
+                      className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#111110] border-b border-[#111110] pb-0.5"
+                    >
+                      Explore pricing <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Previous service"
+                        className="h-8 w-8 rounded-full border border-ink/15 flex items-center justify-center text-ink/70 hover:border-ink hover:bg-ink hover:text-paper transition-all"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Next service"
+                        className="h-8 w-8 rounded-full border border-ink/15 flex items-center justify-center text-ink/70 hover:border-ink hover:bg-ink hover:text-paper transition-all"
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Compact horizontal thumbnail strip */}
+          <div className="mt-5 flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            {atelierServices.map((service, idx) => (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Select ${service.name}`}
+                className={`relative h-14 w-12 shrink-0 overflow-hidden border transition-all cursor-pointer ${
+                  idx === currentIndex
+                    ? "border-ink opacity-100 scale-105"
+                    : "border-ink/15 opacity-55 hover:opacity-85"
+                }`}
+              >
+                <img
+                  src={service.image}
+                  alt={service.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Main Stage: Left editorial typography & description, Center Big Card (clean image only), Right cards */}
+        {/* Desktop Main Stage (lg+): Left editorial typography & description, Center Big Card, Right cards */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="mt-8 sm:mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
+          className="hidden lg:grid mt-16 grid-cols-12 gap-8 items-center"
         >
           {/* Left Column: Big Title + Short Description + Left preview cards */}
           <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-8">
