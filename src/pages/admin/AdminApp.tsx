@@ -163,7 +163,18 @@ export default function AdminApp() {
   const formatBytes = (bytes: number) =>
     bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 
-  const uploadImage = async (file: File): Promise<string | null> => {
+  const deleteOldStorageImage = async (oldUrl?: string) => {
+    if (!supabase || !oldUrl) return;
+    const marker = "/storage/v1/object/public/site-media/";
+    const idx = oldUrl.indexOf(marker);
+    if (idx === -1) return;
+    const oldPath = decodeURIComponent(oldUrl.slice(idx + marker.length));
+    if (!oldPath) return;
+    await supabase.storage.from("site-media").remove([oldPath]);
+    await supabase.from("media_assets").delete().eq("storage_path", oldPath);
+  };
+
+  const uploadImage = async (file: File, oldUrl?: string): Promise<string | null> => {
     if (!supabase) return null;
     if (!file.type.startsWith("image/")) {
       notify("err", "Please select a valid image file.");
@@ -195,6 +206,7 @@ export default function AdminApp() {
         mime_type: optimizedFile.type,
         file_size: optimizedSize,
       });
+      await deleteOldStorageImage(oldUrl);
       notify(
         "ok",
         optimizedFile.type === "image/webp"
@@ -950,7 +962,7 @@ export default function AdminApp() {
                       label="Slide Image"
                       src={slide.image}
                       onUpload={async (f) => {
-                        const url = await uploadImage(f);
+                        const url = await uploadImage(f, slide.image);
                         if (url) {
                           const next = [...draftHero];
                           next[selected.index] = { ...slide, image: url };
@@ -1048,7 +1060,7 @@ export default function AdminApp() {
                       label="Look Image"
                       src={look.image}
                       onUpload={async (f) => {
-                        const url = await uploadImage(f);
+                        const url = await uploadImage(f, look.image);
                         if (url) {
                           const next = [...draftSeason];
                           next[selected.index] = { ...look, image: url };
@@ -1126,7 +1138,7 @@ export default function AdminApp() {
                     label="Main Portrait Image"
                     src={draftAbout.mainImage}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftAbout.mainImage);
                       if (url) setDraftAbout({ ...draftAbout, mainImage: url });
                     }}
                   />
@@ -1134,7 +1146,7 @@ export default function AdminApp() {
                     label="Small Detail Image"
                     src={draftAbout.smallImage}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftAbout.smallImage);
                       if (url) setDraftAbout({ ...draftAbout, smallImage: url });
                     }}
                   />
@@ -1220,7 +1232,7 @@ export default function AdminApp() {
                       label="Service Image"
                       src={svc.image}
                       onUpload={async (f) => {
-                        const url = await uploadImage(f);
+                        const url = await uploadImage(f, svc.image);
                         if (url) {
                           const next = [...draftServices];
                           next[selected.index] = { ...svc, image: url };
@@ -1292,7 +1304,7 @@ export default function AdminApp() {
                     label="Left Editorial Image"
                     src={draftEditorial.image1}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftEditorial.image1);
                       if (url) setDraftEditorial({ ...draftEditorial, image1: url });
                     }}
                   />
@@ -1300,7 +1312,7 @@ export default function AdminApp() {
                     label="Right Editorial Image"
                     src={draftEditorial.image2}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftEditorial.image2);
                       if (url) setDraftEditorial({ ...draftEditorial, image2: url });
                     }}
                   />
@@ -1448,7 +1460,7 @@ export default function AdminApp() {
                     label="Footer Background Image"
                     src={draftExtra.footerBgImage}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftExtra.footerBgImage);
                       if (url) setDraftExtra({ ...draftExtra, footerBgImage: url });
                     }}
                   />
@@ -1497,7 +1509,7 @@ export default function AdminApp() {
                       label="Gallery Photo"
                       src={item.src}
                       onUpload={async (f) => {
-                        const url = await uploadImage(f);
+                        const url = await uploadImage(f, item.src);
                         if (url) {
                           const next = [...draftGallery];
                           next[selected.index] = { ...item, src: url };
@@ -1553,7 +1565,7 @@ export default function AdminApp() {
                     label="FAQ Hero Image"
                     src={draftExtra.faqHeroImage}
                     onUpload={async (f) => {
-                      const url = await uploadImage(f);
+                      const url = await uploadImage(f, draftExtra.faqHeroImage);
                       if (url) setDraftExtra({ ...draftExtra, faqHeroImage: url });
                     }}
                   />

@@ -237,6 +237,19 @@ const DEFAULT_SETTINGS: GlobalSettings = {
   chatbotKnowledge: STUDIO_KNOWLEDGE,
 };
 
+/**
+ * Ensures stale localhost (/src/assets/...) or old-build hashed (/assets/...) URLs
+ * saved in the database safely fall back to the current build's bundled image.
+ * Real external/Supabase Storage URLs (https://...) are always preserved.
+ */
+function resolveImageUrl(url: string | undefined, fallback: string): string {
+  if (!url) return fallback;
+  if (url.startsWith("https://") || url.startsWith("http://") || url.startsWith("data:")) {
+    return url;
+  }
+  return fallback;
+}
+
 const ContentContext = createContext<CmsContent>({
   heroSlides: DEFAULT_HERO_SLIDES,
   about: DEFAULT_ABOUT,
@@ -305,13 +318,33 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
           const payload = useDraft ? row.draft_content : row.published_content;
           if (!payload || Object.keys(payload).length === 0) continue;
           if (row.section_key === "hero_slides" && Array.isArray(payload.slides)) {
-            setHeroSlides(payload.slides);
+            setHeroSlides(
+              payload.slides.map((s: HeroSlide, i: number) => ({
+                ...s,
+                image: resolveImageUrl(s.image, DEFAULT_HERO_SLIDES[i % DEFAULT_HERO_SLIDES.length].image),
+              }))
+            );
           } else if (row.section_key === "about") {
-            setAbout((prev) => ({ ...prev, ...payload }));
+            setAbout((prev) => ({
+              ...prev,
+              ...payload,
+              mainImage: resolveImageUrl(payload.mainImage, DEFAULT_ABOUT.mainImage),
+              smallImage: resolveImageUrl(payload.smallImage, DEFAULT_ABOUT.smallImage),
+            }));
           } else if (row.section_key === "editorial_strip") {
-            setEditorialStrip((prev) => ({ ...prev, ...payload }));
+            setEditorialStrip((prev) => ({
+              ...prev,
+              ...payload,
+              image1: resolveImageUrl(payload.image1, DEFAULT_EDITORIAL.image1),
+              image2: resolveImageUrl(payload.image2, DEFAULT_EDITORIAL.image2),
+            }));
           } else if (row.section_key === "extra") {
-            setExtra((prev) => ({ ...prev, ...payload }));
+            setExtra((prev) => ({
+              ...prev,
+              ...payload,
+              footerBgImage: resolveImageUrl(payload.footerBgImage, DEFAULT_EXTRA.footerBgImage),
+              faqHeroImage: resolveImageUrl(payload.faqHeroImage, DEFAULT_EXTRA.faqHeroImage),
+            }));
             if (Array.isArray(payload.included)) setIncluded(payload.included);
             if (Array.isArray(payload.houseAdditions)) setHouseAdditions(payload.houseAdditions);
           }
@@ -330,13 +363,13 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
 
       if (servicesRes.data?.length) {
         setServices(
-          servicesRes.data.map((s) => ({
+          servicesRes.data.map((s, idx) => ({
             id: s.id,
             number: s.number,
             name: s.name,
             category: s.category,
             subcategory: s.subcategory,
-            image: s.image_url,
+            image: resolveImageUrl(s.image_url, atelierServices[idx % atelierServices.length]?.image || IMAGES.hero),
             description: s.description,
             services: Array.isArray(s.services_list) ? s.services_list : [],
             price: s.price || undefined,
@@ -348,12 +381,15 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
 
       if (seasonRes.data?.length) {
         setSeasonLooks(
-          seasonRes.data.map((l) => ({
+          seasonRes.data.map((l, idx) => ({
             id: l.id,
             index: l.index_label,
             title: l.title,
             category: l.category,
-            image: l.image_url,
+            image: resolveImageUrl(
+              l.image_url,
+              IMAGES[defaultSeasonLooks[idx % defaultSeasonLooks.length]?.image || "slide1"]
+            ),
             note: l.note,
             focal: l.focal_point,
           }))
@@ -362,9 +398,9 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
 
       if (galleryRes.data?.length) {
         setGallery(
-          galleryRes.data.map((g) => ({
+          galleryRes.data.map((g, idx) => ({
             id: g.id,
-            src: g.image_url,
+            src: resolveImageUrl(g.image_url, GALLERY_IMAGES[idx % GALLERY_IMAGES.length]?.src || IMAGES.slide1),
             title: g.title,
           }))
         );
