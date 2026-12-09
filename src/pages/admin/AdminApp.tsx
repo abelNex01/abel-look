@@ -271,9 +271,10 @@ export default function AdminApp() {
     try {
       await savePageSections(true);
 
-      // Sync Services
+      // Sync Services (replace cleanly)
+      await supabase.from("services").delete().neq("id", "__never__");
       if (draftServices.length) {
-        await supabase.from("services").upsert(
+        await supabase.from("services").insert(
           draftServices.map((s, idx) => ({
             id: s.id,
             number: s.number,
@@ -288,8 +289,7 @@ export default function AdminApp() {
             tag: s.tag || null,
             sort_order: idx,
             is_published: true,
-          })),
-          { onConflict: "id" }
+          }))
         );
       }
 
@@ -842,9 +842,35 @@ export default function AdminApp() {
 
             {pageView === "pricing" && (
               <div className="p-6 space-y-6">
-                <div onClick={() => setSelected({ type: "pricingHeader" })} className="cursor-pointer hover:text-blue-600">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pricing Page (Click to edit header &amp; badge)</p>
-                  <h2 className="text-xl font-semibold">{draftExtra.pricingEyebrow} · {draftExtra.pricingBadge}</h2>
+                <div className="flex items-center justify-between">
+                  <div onClick={() => setSelected({ type: "pricingHeader" })} className="cursor-pointer hover:text-blue-600">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pricing Page (Click to edit header &amp; badge)</p>
+                    <h2 className="text-xl font-semibold">{draftExtra.pricingEyebrow} · {draftExtra.pricingBadge}</h2>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const next = [
+                        ...draftServices,
+                        {
+                          id: `service-${Date.now()}`,
+                          number: String(draftServices.length + 1).padStart(2, "0"),
+                          name: "New Service Package",
+                          category: "Main Makeup" as const,
+                          subcategory: "Bridal & Editorial",
+                          image: draftServices[0]?.image || "",
+                          description: "Describe this service package.",
+                          services: ["Full consultation", "Custom styling"],
+                          price: "from $250",
+                          priceNote: "Atelier Session",
+                        },
+                      ];
+                      setDraftServices(next);
+                      setSelected({ type: "service", index: next.length - 1 });
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Service
+                  </button>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {draftServices.map((svc, idx) => (
@@ -1244,6 +1270,15 @@ export default function AdminApp() {
                         }
                       }}
                     />
+                    <button
+                      onClick={() => {
+                        setDraftServices(draftServices.filter((_, i) => i !== selected.index));
+                        setSelected(null);
+                      }}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-red-50 py-2 text-xs font-medium text-red-600 hover:bg-red-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Delete Service
+                    </button>
                   </>
                 );
               })()}

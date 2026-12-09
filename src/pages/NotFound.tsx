@@ -32,15 +32,15 @@ export function NotFound() {
       <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-paper px-5 py-20 sm:min-h-[calc(100svh-68px)]">
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[58%] select-none font-serif text-[clamp(12rem,34vw,32rem)] leading-none tracking-[-0.06em] text-outline"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[58%] select-none text-[clamp(12rem,34vw,32rem)] leading-none tracking-[-0.06em] text-outline"
         >
           404
         </p>
 
         <div className="container-luxe relative z-10 text-center">
-          <p className="eyebrow text-ink/40">Page not found · 404</p>
+          <p className="eyebrow text-ink/40">Page not found  404</p>
           <h1 className="mx-auto mt-6 max-w-4xl font-serif text-[clamp(3.2rem,8vw,8rem)] font-light leading-[0.84] tracking-[-0.045em]">
-            Lost in the <em className="italic">edit.</em>
+            Lost in the edit
           </h1>
           <p className="mx-auto mt-6 max-w-sm text-[12px] leading-[1.9] text-muted">
             The page you were looking for has moved, or perhaps it never made the final cut. Let’s take you
