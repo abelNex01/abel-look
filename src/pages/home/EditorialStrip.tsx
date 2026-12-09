@@ -4,9 +4,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EditorialImage } from "@/components/EditorialImage";
 import { Reveal } from "@/components/Reveal";
 import { useBooking } from "@/context/BookingContext";
+import { useContent } from "@/context/ContentContext";
 
 export function EditorialStrip() {
   const { openBooking } = useBooking();
+  const { editorialStrip } = useContent();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Parallax & smooth Spyker-style scale down when scrolling through the bridal section
@@ -30,19 +32,19 @@ export function EditorialStrip() {
         className="container-luxe grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14"
       >
         <Reveal direction="up" className="lg:col-span-4">
-          <p className="eyebrow text-paper/60 text-[10px] font-light pb-2">Reserve Your Date </p>
+          <p className="eyebrow text-paper/60 text-[10px] font-light pb-2">{editorialStrip.eyebrow}</p>
           <h2 className="mt-5 font-serif text-[clamp(2.8rem,5.2vw,5.4rem)] font-light leading-[0.86] tracking-[-0.03em]">
-            Bridal <em className="italic text-paper/75">Booking</em>
+            {editorialStrip.headingPrefix}<em className="italic text-paper/75">{editorialStrip.headingItalic}</em>
           </h2>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/70 sm:text-base font-light">
-            Securing your wedding morning with Abel Look is an unhurried, bespoke experience. From trial consultations to final veil placement, we dedicate our full focus to you—ensuring you feel radiant, calm, and effortlessly timeless.
+            {editorialStrip.description}
           </p>
           <button
             type="button"
             onClick={() => openBooking()}
             className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 px-7 py-3.5 text-xs uppercase tracking-micro text-paper transition-colors hover:bg-paper hover:text-ink"
           >
-            Reserve Your Date <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            {editorialStrip.ctaLabel} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </Reveal>
 
@@ -50,7 +52,7 @@ export function EditorialStrip() {
           <Reveal direction="scale" delay={100}>
             <div className="img-frame aspect-[3/4] rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
               <EditorialImage
-                image="editorial1"
+                image={editorialStrip.image1}
                 alt="High fashion editorial portrait in a sculpted checked suit"
                 sizes="(min-width: 1024px) 28vw, 48vw"
                 focal="50% 20%"
@@ -60,7 +62,7 @@ export function EditorialStrip() {
           <Reveal direction="scale" delay={200} className="pt-8 sm:pt-12">
             <div className="img-frame aspect-[3/4] rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
               <EditorialImage
-                image="editorial2"
+                image={editorialStrip.image2}
                 alt="Editorial beauty portrait in a black dress"
                 sizes="(min-width: 1024px) 28vw, 48vw"
                 focal="50% 22%"

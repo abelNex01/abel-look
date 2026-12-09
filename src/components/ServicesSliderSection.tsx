@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { atelierServices } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
+import { useContent } from "@/context/ContentContext";
 
 export function ServicesSliderSection() {
+  const { services: atelierServices, extra } = useContent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -54,14 +55,14 @@ export function ServicesSliderSection() {
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-ink/20" />
               <span className="text-[10px] uppercase tracking-[0.24em] text-ink/50 font-sans">
-                Atelier Portfolio
+                {extra.servicesEyebrow}
               </span>
             </div>
             <h2
               className="mt-3 font-serif text-[clamp(2.4rem,5.2vw,4.5rem)] font-light leading-[0.88] tracking-[-0.035em] text-[#111110]"
               style={{ fontFamily: "Aquilaf, serif" }}
             >
-              Services and Artistry
+              {extra.servicesHeading}
             </h2>
           </Reveal>
 

@@ -1,18 +1,19 @@
 import { useState, useMemo } from "react";
 import { ChevronDown, ChevronUp, ArrowUpRight } from "lucide-react";
-import { faqCategories, faqs, INSTAGRAM_DM, type FaqCategory } from "@/data/site";
+import { faqCategories, INSTAGRAM_DM, type FaqCategory } from "@/data/site";
 import { ContactSection } from "@/components/ContactSection";
-import faqHeroImg from "@/assets/faqhero.webp";
+import { useContent } from "@/context/ContentContext";
 
 type Filter = "All" | FaqCategory;
 
 export function Faq() {
+  const { faqs, extra } = useContent();
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const filtered = useMemo(
     () => (activeFilter === "All" ? faqs : faqs.filter((faq) => faq.category === activeFilter)),
-    [activeFilter],
+    [activeFilter, faqs],
   );
 
   const setFilter = (filter: Filter) => {
@@ -31,13 +32,13 @@ export function Faq() {
               className="font-serif text-[clamp(4.5rem,14vw,12rem)] font-light leading-none tracking-[-0.03em] text-[#111110] select-none z-10 mb-[-1.5vw] sm:mb-[-2vw]"
               style={{ fontFamily: "Aquilaf, serif" }}
             >
-              FAQ
+              {extra.faqTitle}
             </h1>
 
             {/* Hero image taking full width of the screen with adjusted vertical positioning */}
             <div className="relative w-full overflow-hidden">
               <img
-                src={faqHeroImg}
+                src={extra.faqHeroImage}
                 alt="Abel Look Atelier FAQ"
                 loading="eager"
                 decoding="async"

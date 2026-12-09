@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 import { Signup } from "@/components/Signup";
 import { useBooking } from "@/context/BookingContext";
-import cardbg from "@/assets/footerbg.webp";
+import { useContent } from "@/context/ContentContext";
 
 const socialLinks = [
   {
@@ -29,6 +29,7 @@ const socialLinks = [
 
 export function Footer() {
   const { openBooking } = useBooking();
+  const { extra } = useContent();
 
   return (
     <footer style={{ backgroundColor: "#35292d" }}>
@@ -36,7 +37,7 @@ export function Footer() {
       <Reveal>
         <div className="relative w-full overflow-hidden px-8 md:px-16 lg:px-24 py-24 md:py-32 lg:py-40 flex items-center">
           <img
-            src={cardbg}
+            src={extra.footerBgImage}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -57,7 +58,7 @@ export function Footer() {
               className="uppercase text-[0.7rem] tracking-[0.25em] mb-6"
               style={{ color: "#888" }}
             >
-              Ready to begin?
+              {extra.footerEyebrow}
             </p>
 
             <h2
@@ -68,9 +69,9 @@ export function Footer() {
                 letterSpacing: "0.01em",
               }}
             >
-              Unveil your beauty
+              {extra.footerLine1}
               <br />
-              Embrace your elegance
+              {extra.footerLine2}
             </h2>
 
             <div className="flex flex-wrap items-center gap-5">

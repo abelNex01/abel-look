@@ -2,9 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { EditorialImage } from "@/components/EditorialImage";
 import { Reveal } from "@/components/Reveal";
-import { seasonLooks } from "@/data/site";
+import { useContent } from "@/context/ContentContext";
 
 export function Season() {
+  const { seasonLooks, extra } = useContent();
   // Seamless loop with 2 sets of all looks for GPU-accelerated continuous scrolling
   const loopLooks = [...seasonLooks, ...seasonLooks];
 
@@ -14,14 +15,14 @@ export function Season() {
         <Reveal className="text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="h-px w-7 bg-ink/20 sm:w-10" />
-            <span className="eyebrow text-ink/45">Our Work</span>
+            <span className="eyebrow text-ink/45">{extra.seasonEyebrow}</span>
             <span className="h-px w-7 bg-ink/20 sm:w-10" />
           </div>
           <h2 className="mt-5 font-serif text-[clamp(2.8rem,6.4vw,6.6rem)] font-light leading-[0.84] tracking-[-0.03em]">
-            Portfolio Gallery
+            {extra.seasonHeading}
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-[11px] leading-relaxed text-muted sm:text-[12px]">
-            A curated collection of our makeup artistry, showcasing beautiful transformations, timeless bridal looks, and creative expressions that celebrate every individual's unique beauty.
+            {extra.seasonDescription}
           </p>
         </Reveal>
       </div>

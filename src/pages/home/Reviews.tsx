@@ -1,8 +1,9 @@
 import { Quote } from "lucide-react";
-import { included, reviews } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
+import { useContent } from "@/context/ContentContext";
 
 export function Reviews() {
+  const { reviews, included, extra } = useContent();
   // Duplicate reviews array to create seamless infinite marquee loop
   const loopReviews = [...reviews, ...reviews];
 
@@ -12,13 +13,13 @@ export function Reviews() {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="eyebrow text-ink/60">Kind words</p>
+              <p className="eyebrow text-ink/60">{extra.reviewsEyebrow}</p>
               <h2 className="mt-4 font-serif text-[clamp(2.7rem,5vw,5.2rem)] leading-[0.88] tracking-[-0.03em]">
-                Words from our <em className="italic">clients</em>
+                {extra.reviewsHeadingPrefix}<em className="italic">{extra.reviewsHeadingItalic}</em>
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-ink/65">
-              A few notes from the brides and creative directors who trusted us across Canada.
+              {extra.reviewsSubtitle}
             </p>
           </div>
         </Reveal>

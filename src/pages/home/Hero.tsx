@@ -1,36 +1,11 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { useBooking } from "@/context/BookingContext";
-import hero1 from "@/assets/herobg.webp";
-import hero2 from "@/assets/hero2.webp";
-import hero3 from "@/assets/hero3.webp";
-
-const heroSlides = [
-  {
-    image: hero1,
-    alt: "A bride and groom in black tie, photographed on desert dunes",
-    focal: "object-[54%_28%]",
-    line1: "LOOKS YOU",
-    italic: "REMEMBER",
-  },
-  {
-    image: hero2,
-    alt: "High-fashion bridal elegance and couture hair styling",
-    focal: "object-[center_28%]",
-    line1: "BEAUTY BEYOND",
-    italic: "CONVENTION",
-  },
-  {
-    image: hero3,
-    alt: "Timeless wedding portrait with radiant bespoke artistry",
-    focal: "object-[center_25%]",
-    line1: "TIMELESS FOR",
-    italic: "THE CAMERA",
-  },
-];
+import { useContent } from "@/context/ContentContext";
 
 export function Hero() {
   const { openBooking } = useBooking();
+  const { heroSlides, extra } = useContent();
   const [slideIndex, setSlideIndex] = useState(0);
   const containerRef = useRef<HTMLElement>(null);
 
@@ -92,7 +67,7 @@ export function Hero() {
         <div className="relative z-10 flex min-h-[calc(100svh-72px)] flex-col justify-center lg:min-h-[calc(100svh-68px)]">
           <div className="flex flex-col items-center justify-center px-5 py-20 text-center text-paper sm:py-24 lg:py-28">
             <p className="animate-[pageIn_1.2s_ease_both] font-sans text-[8px] sm:text-[9px] font-light tracking-[0.28em] uppercase text-paper/75">
-              Est. 2018
+              {extra.heroEyebrow}
             </p>
 
             {/* Title Sliding Text Effect with AnimatePresence */}

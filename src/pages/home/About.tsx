@@ -2,14 +2,16 @@ import { ArrowDownRight } from "lucide-react";
 import { Link } from "wouter";
 import { EditorialImage } from "@/components/EditorialImage";
 import { Reveal } from "@/components/Reveal";
+import { useContent } from "@/context/ContentContext";
 
 export function About() {
+  const { about } = useContent();
   return (
     <section id="about" className="scroll-mt-[72px] border-y border-ink/10 bg-sand py-20 sm:py-28 lg:scroll-mt-[68px] lg:py-32">
       <div className="container-luxe">
         <Reveal>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-ink/10 py-5 text-xs font-medium uppercase tracking-micro text-ink/65 sm:gap-x-10">
-            {["About the artist", "A decade of artistry", "Calgary, Canada", "Habesha heritage"].map((item, index) => (
+            {about.tags.map((item, index) => (
               <span key={item} className="flex items-center gap-5 sm:gap-8">
                 {index > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink/25" />}
                 {item}
@@ -20,22 +22,22 @@ export function About() {
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
-            <p className="eyebrow text-ink/45">The artist</p>
+            <p className="eyebrow text-ink/45">{about.eyebrow}</p>
             <h2 className="mt-5 max-w-[620px] font-serif text-[clamp(3.2rem,6.4vw,6.8rem)] font-light leading-[0.84] tracking-[-0.04em]">
-              Where <em className="italic">radiance</em> meets heritage
+              {about.headingPrefix}<em className="italic">{about.headingItalic}</em>{about.headingSuffix}
             </h2>
             <p className="mt-8 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-              With over a decade of experience in the beauty industry, Abel is a passionate makeup artist and hairstylist dedicated to creating timeless, refined, and beautifully personalized looks.
+              {about.para1}
             </p>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-              Combining technical expertise with a strong eye for detail, Abel believes that true beauty lies in enhancing each client’s individual features and natural elegance. His approach is centered on understanding every client’s vision—providing a personalized experience and delivering results that reflect their unique style and personality.
+              {about.para2}
             </p>
 
             <div className="mt-8 flex items-center gap-4">
               <span className="h-px w-12 bg-ink/20" />
               <div>
-                <p className="font-serif text-[1.7rem] leading-none">Abel</p>
-                <p className="mt-1.5 text-xs uppercase tracking-wide text-ink/55">Founder &amp; lead artist · Calgary, Canada</p>
+                <p className="font-serif text-[1.7rem] leading-none">{about.founderName}</p>
+                <p className="mt-1.5 text-xs uppercase tracking-wide text-ink/55">{about.founderRole}</p>
               </div>
             </div>
           </Reveal>
@@ -46,7 +48,7 @@ export function About() {
                 <div className="relative mx-auto max-w-[340px] sm:mx-0 lg:mx-auto xl:mx-0">
                   <div className="arch img-frame aspect-[3/4] shadow-[0_24px_70px_rgba(17,17,16,0.12)]">
                     <EditorialImage
-                      image="about"
+                      image={about.mainImage}
                       alt="Black and white editorial beauty portrait by Abel Look"
                       sizes="(min-width: 1024px) 24vw, 80vw"
                       focal="50% 32%"
@@ -54,7 +56,7 @@ export function About() {
                   </div>
                   <div className="absolute -bottom-5 -left-5 h-24 w-20 overflow-hidden rounded-none border-[3px] border-sand shadow-lg sm:h-28 sm:w-24">
                     <EditorialImage
-                      image="aboutSmall"
+                      image={about.smallImage}
                       alt="Close-up of bridal lace and hair detail"
                       sizes="120px"
                       focal="50% 38%"
@@ -69,14 +71,14 @@ export function About() {
 
               <Reveal delay={180} className="w-full sm:pb-6 lg:pb-0">
                 <p className="text-sm leading-relaxed text-muted sm:text-base">
-                  Known for his creativity, professionalism, and attention to detail, Abel takes pride in creating beautiful transformations while ensuring every client feels confident, comfortable, and exceptional.
+                  {about.para3}
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-                  Whether preparing for a special occasion or simply looking to elevate your everyday look, Abel brings artistry, experience, and passion to every appointment.
+                  {about.para4}
                 </p>
                 <div className="mt-8 border-t border-ink/10 pt-6">
                   <p className="font-serif text-[1.45rem] italic leading-snug text-ink/85">
-                    “We don’t create a mask <br /> We turn the volume up on you”
+                    “{about.quote}”
                   </p>
                 </div>
                 <Link

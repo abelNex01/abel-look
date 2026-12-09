@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { useContent } from "@/context/ContentContext";
 
 const QUICK_TOPICS = [
   {
@@ -18,6 +19,7 @@ const QUICK_TOPICS = [
 ];
 
 export function AiConsultancySection() {
+  const { extra } = useContent();
   const [question, setQuestion] = useState("");
 
   const triggerChat = (promptText: string) => {
@@ -42,12 +44,12 @@ export function AiConsultancySection() {
     <section className="border-t border-ink/10 bg-[#F5F4F0] py-20 sm:py-28">
       <div className="container-luxe max-w-2xl text-center">
         <Reveal direction="up">
-          <p className="eyebrow text-ink/45">Atelier Concierge</p>
+          <p className="eyebrow text-ink/45">{extra.aiEyebrow}</p>
           <h2
             className="mt-4 font-serif text-[clamp(2.4rem,4.8vw,4.2rem)] font-light leading-[0.95] tracking-[-0.03em] text-ink"
             style={{ fontFamily: "Aquilaf, serif" }}
           >
-            Consult the <em className="italic">Atelier</em>
+            {extra.aiHeadingPrefix}<em className="italic">{extra.aiHeadingItalic}</em>
           </h2>
         </Reveal>
 
@@ -60,7 +62,7 @@ export function AiConsultancySection() {
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about skin prep, Habesha styling, or bridal timing…"
+              placeholder={extra.aiPlaceholder}
               className="w-full bg-transparent text-sm sm:text-base font-light text-ink placeholder:text-muted/50 outline-none"
             />
             <button

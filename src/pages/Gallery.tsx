@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
-import { GALLERY_IMAGES } from "@/data/gallery";
+import { useContent } from "@/context/ContentContext";
 
 export function Gallery() {
+  const { gallery: GALLERY_IMAGES, extra } = useContent();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
 
   // Keyboard navigation for fullscreen lightbox modal
@@ -33,7 +34,7 @@ export function Gallery() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeImageIndex]);
+  }, [activeImageIndex, GALLERY_IMAGES.length]);
 
   const activeImage =
     activeImageIndex !== null ? GALLERY_IMAGES[activeImageIndex] : null;
@@ -46,7 +47,7 @@ export function Gallery() {
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-ink/20" />
             <span className="text-[10px] uppercase tracking-[0.28em] text-ink/50 font-sans">
-              Atelier Portfolio
+              {extra.galleryEyebrow}
             </span>
             <span className="h-px w-8 bg-ink/20" />
           </div>
@@ -55,7 +56,7 @@ export function Gallery() {
             className="mt-4 font-serif text-[clamp(2.8rem,6vw,5.5rem)] font-light leading-[0.9] tracking-[-0.03em] text-[#111110]"
             style={{ fontFamily: "Aquilaf, serif" }}
           >
-            Artistry Gallery
+            {extra.galleryHeading}
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-xs sm:text-sm leading-relaxed text-muted font-sans font-light">

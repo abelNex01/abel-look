@@ -4,12 +4,22 @@ import { useSearch } from "wouter";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
 import { ContactSection } from "@/components/ContactSection";
-import { packages, included, houseAdditions } from "@/data/site";
 import { useBooking } from "@/context/BookingContext";
+import { useContent } from "@/context/ContentContext";
 
 export function Pricing() {
   const search = useSearch();
   const { openBooking } = useBooking();
+  const { services, included, extra } = useContent();
+  const packages = services.map((item) => ({
+    ...item,
+    tier: item.number,
+    starting: item.price || "Custom Quote",
+    duration: item.priceNote || "Atelier Session",
+    note: item.description,
+    deliverables: item.services,
+    includes: item.services,
+  }));
 
   useEffect(() => {
     const service = new URLSearchParams(search).get("service");
@@ -25,7 +35,7 @@ export function Pricing() {
   return (
     <div className="animate-page-in">
       <PageIntro
-        eyebrow="Investment Guide"
+        eyebrow={extra.pricingEyebrow}
         title={
           <>
             Transparent pricing <br />
@@ -41,7 +51,7 @@ export function Pricing() {
         aside={
           <div className="flex flex-wrap items-center gap-3">
             <span className="border border-ink/20 px-4 py-2 text-xs uppercase tracking-micro text-ink/75">
-              Booking 2026 / 2027
+              {extra.pricingBadge}
             </span>
             <button
               type="button"

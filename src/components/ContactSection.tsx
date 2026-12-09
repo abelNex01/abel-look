@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { INSTAGRAM_DM } from "@/data/site";
+import { useContent } from "@/context/ContentContext";
 
 export function ContactSection() {
+  const { extra, settings } = useContent();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -54,15 +55,15 @@ export function ContactSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 lg:items-start">
           {/* Left: Title + description */}
           <Reveal>
-            <p className="eyebrow text-ink/45">Get in touch</p>
+            <p className="eyebrow text-ink/45">{extra.contactEyebrow}</p>
             <h2
               className="mt-4 font-serif text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[0.9] tracking-[-0.03em] text-ink"
               style={{ fontFamily: "Aquilaf, serif" }}
             >
-              Begin your <em className="italic">conversation</em>
+              {extra.contactHeadingPrefix}<em className="italic">{extra.contactHeadingItalic}</em>
             </h2>
             <p className="mt-6 text-xs sm:text-sm text-muted max-w-sm leading-relaxed">
-              Have a date in mind or a question about custom wedding packages? Send a quick note and our Calgary atelier will respond promptly.
+              {extra.contactDescription}
             </p>
           </Reveal>
 
@@ -179,7 +180,7 @@ export function ContactSection() {
                   <p className="text-[11px] text-muted">
                     Prefer direct Instagram DM?{" "}
                     <a
-                      href={INSTAGRAM_DM}
+                      href={settings.instagramDm}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-ink underline underline-offset-4 hover:opacity-70 transition-opacity"
