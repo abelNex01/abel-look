@@ -168,9 +168,13 @@ export default function AdminApp() {
     const marker = "/storage/v1/object/public/site-media/";
     const idx = oldUrl.indexOf(marker);
     if (idx === -1) return;
-    const oldPath = decodeURIComponent(oldUrl.slice(idx + marker.length));
+    const oldPath = decodeURIComponent(oldUrl.slice(idx + marker.length).split("?")[0]);
     if (!oldPath) return;
-    await supabase.storage.from("site-media").remove([oldPath]);
+    const { error: rmErr } = await supabase.storage.from("site-media").remove([oldPath]);
+    if (rmErr) {
+      notify("err", `Old image could not be deleted: ${rmErr.message}`);
+      return;
+    }
     await supabase.from("media_assets").delete().eq("storage_path", oldPath);
   };
 
